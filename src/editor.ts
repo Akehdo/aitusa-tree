@@ -151,7 +151,7 @@ export class Editor {
       }), hint);
     });
     /** Список людей комитета: имя, портрет, соцсети. Enter в имени добавляет следующего. */
-    const people = (title: string, list: Person[], one: string) => {
+    const people = (title: string, list: Person[], one: string, posts = false) => {
       const push = () => {
         list.push(newPerson());
         this.changed();
@@ -164,6 +164,10 @@ export class Editor {
             className: 'name-input', value: p.person, list: 'names', placeholder: 'Имя и фамилия', 'aria-label': `${one} ${i + 1}, имя и фамилия`,
             oninput: (ev: Event) => { p.person = (ev.target as HTMLInputElement).value; this.changed(); },
             onkeydown: (ev: Event) => { if ((ev as KeyboardEvent).key === 'Enter') { ev.preventDefault(); push(); } },
+          }),
+          posts && h('input', {
+            value: p.post ?? '', placeholder: 'Должность, если не глава', 'aria-label': `${one} ${i + 1}, должность`,
+            oninput: (ev: Event) => { p.post = (ev.target as HTMLInputElement).value; this.changed(); },
           }),
           portraitRow(p, 'Портрет', h('button', {
             type: 'button', className: 'btn', 'aria-label': `Удалить из списка: ${p.person || one}`,
@@ -193,7 +197,7 @@ export class Editor {
       fields = [
         input('Название комитета', c.name, (v) => { c.name = v; }),
         input('Направление', c.area, (v) => { c.area = v; }, { list: 'areas' }, 'Комитет встанет под вице-президентов с таким же направлением.'),
-        people('Главы комитета', c.heads, 'Глава'),
+        people('Главы комитета', c.heads, 'Глава', true),
         people('Активные участники', c.members, 'Участник'),
         ...story, danger('Удалить комитет', `Удалить «${c.name || 'Комитет без названия'}» вместе с текстами и фото? Вернуть не получится.`),
       ];

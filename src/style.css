@@ -63,6 +63,7 @@ small { font-size: 13px; color: var(--soft); }
 .heads { width: 100%; }
 .who { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .who .name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who .post { font-size: 13px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 20; }
 .heads { display: grid; gap: 5px; max-width: 100%; }
 .lines { display: grid; text-align: right; }
 .card.empty { border-style: dashed; }

@@ -1,5 +1,5 @@
 import { avatar } from './canvas';
-import { UNKNOWN, committeesOf, headNames, hue, keyOf, plural, roles, same, startYear, vicesOf, type Entry, type Photo, type Role, type Tree } from './data';
+import { UNKNOWN, committeesOf, headNames, hue, keyOf, plural, roles, same, startYear, vicesOf, type Entry, type Person, type Photo, type Role, type Tree } from './data';
 import { h } from './dom';
 import { socials } from './links';
 
@@ -90,15 +90,15 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
     const others = tree.terms.flatMap((t) => t.committees.filter((c) => e.node.name.trim() && same(c.name, e.node.name))
       .map((c) => (headNames(c).length ? headNames(c) : [UNKNOWN])
         .map((role): Role => ({ key: '', entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role })))).reverse().flat();
-    const people = (names: string[], none: string) => names.length
-      ? h('ul', { className: 'people' }, ...names.map((name) => h('li', {},
-        h('button', { type: 'button', onclick: () => o.openPerson(keyOf(name, e.id)) }, avatar(tree, name, e.id, 'small'), h('span', {}, name)),
+    const people = (list: Person[], none: string) => list.some((p) => p.person.trim())
+      ? h('ul', { className: 'people' }, ...list.filter((p) => p.person.trim()).map(({ person, post }) => [person.trim(), post?.trim()] as const).map(([name, post]) => h('li', {},
+        h('button', { type: 'button', onclick: () => o.openPerson(keyOf(name, e.id)) }, avatar(tree, name, e.id, 'small'), h('span', {}, name), !!post && h('small', {}, post)),
         socials(tree, keyOf(name, e.id), name, true))))
       : h('p', { className: 'hint' }, none);
     return [...head, h('div', { className: 'body' }, h('h2', {}, e.node.name || 'Комитет без названия'),
       e.node.area.trim() !== '' && h('p', { className: 'sub' }, e.node.area + (vices.length ? `. ${vices.length > 1 ? 'Вице-президенты' : 'Вице-президент'}: ${vices.join(', ')}` : '')),
-      h('section', {}, h('h3', {}, heads.length > 1 ? 'Главы комитета' : 'Глава комитета'), people(heads, 'Пока неизвестно, кто руководил.')),
-      h('section', {}, h('h3', {}, 'Активные участники'), people(e.node.members.map((m) => m.person.trim()).filter(Boolean), 'Участники пока не указаны.')),
+      h('section', {}, h('h3', {}, heads.length > 1 ? 'Главы комитета' : 'Глава комитета'), people(e.node.heads, 'Пока неизвестно, кто руководил.')),
+      h('section', {}, h('h3', {}, 'Активные участники'), people(e.node.members, 'Участники пока не указаны.')),
       ...story,
       new Set(others.map((r) => r.entry.id)).size > 1 && h('section', {}, h('h3', {}, 'Кто руководил комитетом'), path(o, others, e.id)))];
   }

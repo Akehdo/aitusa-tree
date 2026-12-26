@@ -2,7 +2,13 @@ export interface Photo { src: string; caption: string }
 export interface Story { was: string; changed: string; photos: Photo[] }
 export type LinkKind = 'telegram' | 'instagram' | 'linkedin';
 export type Links = Partial<Record<LinkKind, string>>;
-export interface Person { person: string; portrait: string; links: Links }
+export interface Person {
+  person: string;
+  portrait: string;
+  links: Links;
+  /** Должность главы, если она называется иначе, например «Староста курса» */
+  post?: string;
+}
 export interface Seat extends Story, Person { id: string }
 export interface Vice extends Seat {
   /** Направление, например «Социальная деятельность»; пусто, если неизвестно */
@@ -79,7 +85,7 @@ export function roles(tree: Tree): Role[] {
     if (entry.kind === 'vice') return [{ entry, person: entry.node.person, role: entry.node.area.trim() ? `Вице-президент, ${lower(entry.node.area.trim())}` : 'Вице-президент' }];
     const name = entry.node.name || 'Комитет';
     return [
-      ...entry.node.heads.map(({ person }) => ({ entry, person, role: `${name}, глава` })),
+      ...entry.node.heads.map(({ person, post }) => ({ entry, person, role: `${name}, ${post?.trim() ? lower(post.trim()) : 'глава'}` })),
       ...entry.node.members.map(({ person }) => ({ entry, person, role: `${name}, участник` })),
     ];
   }).filter((r) => r.person.trim()).map((r) => ({ ...r, key: keyOf(r.person, r.entry.id) }));

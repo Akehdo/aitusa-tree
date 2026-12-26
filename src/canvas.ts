@@ -1,4 +1,4 @@
-import { UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
+import { UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, newPerson, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
 import { socials } from './links';
 import { layout, type Box, type Layout } from './layout';
@@ -98,11 +98,14 @@ export class Canvas {
     const shots = photos > 0 && h('span', { className: 'shots' }, plural(photos, 'фото', 'фото', 'фото'));
     if (e.kind === 'term') return [h('span', { className: 'years' }, e.term.years)];
     if (e.kind === 'committee') {
-      const n = e.node.members.filter((p) => p.person.trim()).length, heads = headNames(e.node);
+      const n = e.node.members.filter((p) => p.person.trim()).length, heads = e.node.heads.filter((p) => p.person.trim());
       return [
         h('strong', {}, e.node.name || 'Комитет без названия'),
-        h('span', { className: 'heads' }, ...(heads.length ? heads : ['']).map((p) =>
-          h('span', { className: 'who' }, avatar(tree, p, e.id, 'small'), h('span', { className: 'name' }, p || UNKNOWN), socials(tree, keyOf(p, e.id), p, true)))),
+        h('span', { className: 'heads' }, ...(heads.length ? heads : [newPerson()]).map(({ person, post }) => {
+          const p = person.trim();
+          return h('span', { className: 'who' }, avatar(tree, p, e.id, 'small'), h('span', { className: 'name' }, p || UNKNOWN),
+            !!post?.trim() && h('span', { className: 'post' }, post.trim()), socials(tree, keyOf(p, e.id), p, true));
+        })),
         h('span', { className: 'meta' }, n ? plural(n, 'участник', 'участника', 'участников') : 'Участники не указаны', shots),
       ];
     }
