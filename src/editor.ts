@@ -1,4 +1,4 @@
-import { UNKNOWN, newCommittee, newSeat, newTerm, roles, sortTerms, startYear, type Entry, type Photo, type Term, type Tree } from './data';
+import { UNKNOWN, entries, newCommittee, newTerm, newVice, peopleIn, roles, sortTerms, startYear, type Entry, type Person, type Photo, type Term, type Tree } from './data';
 import { h } from './dom';
 
 /** Подключается только в dev-режиме, в собранный сайт не попадает. */
@@ -96,8 +96,9 @@ export class Editor {
   private remove(e: Entry, question: string) {
     if (!confirm(question)) return;
     const { tree } = this.host;
-    const node = e.kind === 'term' ? [e.term, e.term.president, ...e.term.vices, ...e.term.committees] : [e.node];
-    for (const n of node) this.trash.push(...n.photos.map((p) => p.src), ...('portrait' in n && n.portrait ? [n.portrait] : []));
+    for (const x of e.kind === 'term' ? entries(tree).filter((y) => y.term === e.term) : [e]) {
+      this.trash.push(...x.node.photos.map((p) => p.src), ...peopleIn(x).map((p) => p.portrait).filter(Boolean));
+    }
     if (e.kind === 'term') tree.terms = tree.terms.filter((t) => t !== e.term);
     if (e.kind === 'vice') {
       e.term.vices = e.term.vices.filter((v) => v !== e.node);
@@ -133,10 +134,11 @@ export class Editor {
         ...node.photos.map((p) => this.photoRow(node.photos, p, reopen)),
         picker('Добавить фото', true, (src) => node.photos.push({ src, caption: '' }))),
     ];
-    const portrait = (n: Exclude<Entry, { kind: 'term' }>['node']) => h('fieldset', {}, h('legend', {}, 'Портрет'),
+    const portrait = (n: Person) => h('fieldset', {}, h('legend', {}, 'Портрет'), portraitRow(n));
+    const portraitRow = (n: Person, choose = 'Выбрать', ...more: HTMLElement[]) =>
       h('div', { className: 'photo-row' }, n.portrait !== '' && h('img', { src: n.portrait, alt: '' }),
-        picker(n.portrait ? 'Заменить' : 'Выбрать', false, (src) => { if (n.portrait) this.trash.push(n.portrait); n.portrait = src; }),
-        n.portrait !== '' && h('button', { type: 'button', className: 'btn', onclick: () => { this.trash.push(n.portrait); n.portrait = ''; this.changed(); reopen(); } }, 'Убрать')));
+        picker(n.portrait ? 'Заменить' : choose, false, (src) => { if (n.portrait) this.trash.push(n.portrait); n.portrait = src; }),
+        n.portrait !== '' && h('button', { type: 'button', className: 'btn', onclick: () => { this.trash.push(n.portrait); n.portrait = ''; this.changed(); reopen(); } }, 'Убрать'), ...more);
     const danger = (label: string, question: string) =>
       h('button', { type: 'button', className: 'btn danger', onclick: () => this.remove(e, question) }, label);
     const add = (label: string, make: () => string) =>
@@ -149,7 +151,7 @@ export class Editor {
           value: term.years, onchange: (ev: Event) => { term.years = (ev.target as HTMLInputElement).value.trim() || term.years; sortTerms(host.tree); this.changed(); },
         }), 'Например, 2024–2025. По годам созывы встают на место.'),
         h('div', { className: 'row' },
-          add('+ Вице-президент', () => { const v = newSeat(); term.vices.push(v); return v.id; }),
+          add('+ Вице-президент', () => { const v = newVice(); term.vices.push(v); return v.id; }),
           add('+ Комитет', () => { const c = newCommittee(); term.committees.push(c); return c.id; })),
         ...story, danger('Удалить созыв', `Удалить созыв ${term.years} со всеми людьми, текстами и фото? Вернуть не получится.`),
       ];
@@ -157,8 +159,14 @@ export class Editor {
       const c = e.node;
       fields = [
         input('Название комитета', c.name, (v) => { c.name = v; }),
-        input('Глава комитета', c.person, (v) => { c.person = v; }, { list: 'names' }),
-        portrait(c),
+        h('fieldset', {}, h('legend', {}, 'Главы комитета'),
+          ...c.heads.map((p, i) => h('div', { className: 'head' },
+            h('input', { value: p.person, list: 'names', placeholder: 'Имя и фамилия', 'aria-label': `Глава ${i + 1}, имя и фамилия`, oninput: (ev: Event) => { p.person = (ev.target as HTMLInputElement).value; this.changed(); } }),
+            portraitRow(p, 'Портрет', h('button', {
+              type: 'button', className: 'btn',
+              onclick: () => { if (p.portrait) this.trash.push(p.portrait); c.heads.splice(i, 1); this.changed(); reopen(); },
+            }, 'Удалить главу')))),
+          h('button', { type: 'button', className: 'btn', onclick: () => { c.heads.push({ person: '', portrait: '' }); this.changed(); reopen(); } }, '+ Глава')),
         area('Участники', c.members.join('\n'), 5, (v) => { c.members = v.split('\n').map((x) => x.trim()).filter(Boolean); }, 'По одному человеку на строку.'),
         term.vices.length > 0 && field('Куратор из вице-президентов', h('select', { onchange: (ev: Event) => { c.vice = (ev.target as HTMLSelectElement).value; this.changed(); } },
           h('option', { value: '' }, 'Неизвестно или никто'),
@@ -169,6 +177,7 @@ export class Editor {
       const n = e.node;
       fields = [
         input('Имя и фамилия', n.person, (v) => { n.person = v; }, { list: 'names' }),
+        e.kind === 'vice' && input('Направление', e.node.area, (v) => { e.node.area = v; }, { placeholder: 'Например, Социальная деятельность' }),
         portrait(n), ...story,
         e.kind === 'vice' && danger('Удалить вице-президента', `Удалить: ${n.person || UNKNOWN}? Тексты и фото тоже пропадут.`),
       ];

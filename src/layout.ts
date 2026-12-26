@@ -1,8 +1,8 @@
-import type { Committee, Entry, Seat, Term, Tree } from './data';
+import type { Committee, Entry, Term, Tree, Vice } from './data';
 
-export const CARD_W = 256;
-const PRES_H = 116, VICE_H = 84, COM_H = 116, YEARS_H = 64;
-const GAP = 18, COL = 336, LEVEL_GAP = 130, YEARS_GAP = 26, R = 14;
+export const CARD_W = 284;
+const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64;
+const GAP = 18, COL = 364, LEVEL_GAP = 130, YEARS_GAP = 26, R = 14;
 
 export interface Box { entry: Entry; x: number; y: number; w: number; h: number }
 export interface Edge { d: string; term: Term }
@@ -29,7 +29,7 @@ export function layout(tree: Tree): Layout {
   let trunkFrom: { y: number; term: Term } | null = null;
 
   for (const term of tree.terms) {
-    const vices: Seat[][] = [[], []];
+    const vices: Vice[][] = [[], []];
     term.vices.forEach((v, i) => vices[i % 2].push(v));
     const coms: Committee[][] = vices.map((side) =>
       side.flatMap((v) => term.committees.filter((c) => c.vice === v.id)));

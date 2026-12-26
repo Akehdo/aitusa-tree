@@ -9,7 +9,7 @@
       "photos": [],
       "president": {
         "id": "2026-president",
-        "person": "",
+        "person": "Айназ Жубаназарова",
         "portrait": "",
         "was": "",
         "changed": "",
@@ -18,16 +18,27 @@
       "vices": [
         {
           "id": "2026-vice-1",
-          "person": "",
+          "person": "Алишер",
           "portrait": "",
+          "area": "Академическая деятельность",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
           "id": "2026-vice-2",
-          "person": "",
+          "person": "Линара Ермакова",
           "portrait": "",
+          "area": "Социальная деятельность",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-vice-3",
+          "person": "Асылхан Тойлыбеков",
+          "portrait": "",
+          "area": "Академическая деятельность",
           "was": "",
           "changed": "",
           "photos": []
@@ -35,10 +46,18 @@
       ],
       "committees": [
         {
-          "id": "2026-committee-1",
-          "name": "Комитет 1",
-          "person": "",
-          "portrait": "",
+          "id": "2026-culture",
+          "name": "Культурно-массовый комитет",
+          "heads": [
+            {
+              "person": "Айдана",
+              "portrait": ""
+            },
+            {
+              "person": "Муслим",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -46,10 +65,18 @@
           "photos": []
         },
         {
-          "id": "2026-committee-2",
-          "name": "Комитет 2",
-          "person": "",
-          "portrait": "",
+          "id": "2026-social",
+          "name": "Социальный комитет",
+          "heads": [
+            {
+              "person": "Салтанат",
+              "portrait": ""
+            },
+            {
+              "person": "Ерназар",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -57,10 +84,14 @@
           "photos": []
         },
         {
-          "id": "2026-committee-3",
-          "name": "Комитет 3",
-          "person": "",
-          "portrait": "",
+          "id": "2026-external",
+          "name": "Внешние связи",
+          "heads": [
+            {
+              "person": "Томирис Сартбаева",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -68,10 +99,52 @@
           "photos": []
         },
         {
-          "id": "2026-committee-4",
-          "name": "Комитет 4",
-          "person": "",
-          "portrait": "",
+          "id": "2026-media",
+          "name": "СМИ",
+          "heads": [
+            {
+              "person": "Дания",
+              "portrait": ""
+            },
+            {
+              "person": "Алимжан",
+              "portrait": ""
+            },
+            {
+              "person": "Тамила",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-science",
+          "name": "Комитет научно-инновационной деятельности",
+          "heads": [
+            {
+              "person": "Айганым",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-digital",
+          "name": "Цифровизация",
+          "heads": [
+            {
+              "person": "Руслан",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -88,7 +161,7 @@
       "photos": [],
       "president": {
         "id": "2025-president",
-        "person": "",
+        "person": "Айша Жолдасбекова",
         "portrait": "",
         "was": "",
         "changed": "",
@@ -97,16 +170,18 @@
       "vices": [
         {
           "id": "2025-vice-1",
-          "person": "",
+          "person": "Томирис Сапуанова",
           "portrait": "",
+          "area": "",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
           "id": "2025-vice-2",
-          "person": "",
+          "person": "Расул Абилина",
           "portrait": "",
+          "area": "",
           "was": "",
           "changed": "",
           "photos": []
@@ -114,10 +189,14 @@
       ],
       "committees": [
         {
-          "id": "2025-committee-1",
-          "name": "Комитет 1",
-          "person": "",
-          "portrait": "",
+          "id": "2025-culture",
+          "name": "Культурно-массовый комитет",
+          "heads": [
+            {
+              "person": "Айжан Альбек",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -125,10 +204,14 @@
           "photos": []
         },
         {
-          "id": "2025-committee-2",
-          "name": "Комитет 2",
-          "person": "",
-          "portrait": "",
+          "id": "2025-social",
+          "name": "Социальный комитет",
+          "heads": [
+            {
+              "person": "Салтанат Сергеева",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -136,10 +219,14 @@
           "photos": []
         },
         {
-          "id": "2025-committee-3",
-          "name": "Комитет 3",
-          "person": "",
-          "portrait": "",
+          "id": "2025-external",
+          "name": "Внешние связи",
+          "heads": [
+            {
+              "person": "Ильяс",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -147,10 +234,48 @@
           "photos": []
         },
         {
-          "id": "2025-committee-4",
-          "name": "Комитет 4",
-          "person": "",
-          "portrait": "",
+          "id": "2025-media",
+          "name": "СМИ",
+          "heads": [
+            {
+              "person": "Акылжан",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-science",
+          "name": "Комитет научно-инновационной деятельности",
+          "heads": [
+            {
+              "person": "Темирлан",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-digital",
+          "name": "Цифровизация",
+          "heads": [
+            {
+              "person": "Юникей",
+              "portrait": ""
+            },
+            {
+              "person": "Дима",
+              "portrait": ""
+            }
+          ],
           "members": [],
           "vice": "",
           "was": "",
@@ -177,6 +302,7 @@
         {
           "id": "2024-vice-1",
           "person": "",
+          "area": "",
           "portrait": "",
           "was": "",
           "changed": "",
@@ -185,6 +311,7 @@
         {
           "id": "2024-vice-2",
           "person": "",
+          "area": "",
           "portrait": "",
           "was": "",
           "changed": "",
@@ -195,8 +322,7 @@
         {
           "id": "2024-committee-1",
           "name": "Комитет 1",
-          "person": "",
-          "portrait": "",
+          "heads": [],
           "members": [],
           "vice": "",
           "was": "",
@@ -206,8 +332,7 @@
         {
           "id": "2024-committee-2",
           "name": "Комитет 2",
-          "person": "",
-          "portrait": "",
+          "heads": [],
           "members": [],
           "vice": "",
           "was": "",
@@ -217,8 +342,7 @@
         {
           "id": "2024-committee-3",
           "name": "Комитет 3",
-          "person": "",
-          "portrait": "",
+          "heads": [],
           "members": [],
           "vice": "",
           "was": "",
@@ -228,8 +352,7 @@
         {
           "id": "2024-committee-4",
           "name": "Комитет 4",
-          "person": "",
-          "portrait": "",
+          "heads": [],
           "members": [],
           "vice": "",
           "was": "",

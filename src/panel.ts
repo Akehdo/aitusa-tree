@@ -1,5 +1,5 @@
 import { avatar } from './canvas';
-import { UNKNOWN, hue, plural, roles, same, startYear, type Entry, type Photo, type Role, type Tree } from './data';
+import { UNKNOWN, headNames, hue, plural, roles, same, startYear, type Entry, type Photo, type Role, type Tree } from './data';
 import { h } from './dom';
 
 export interface PanelOptions {
@@ -77,7 +77,6 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
   }
 
   const role = e.kind === 'president' ? 'Президент' : e.kind === 'vice' ? 'Вице-президент' : 'Комитет';
-  const person = e.node.person.trim();
   const head = [
     h('header', {},
       h('p', { className: 'kicker' }, `${role}, `, h('button', { type: 'button', className: 'link', onclick: () => o.open(term.id) }, term.years)),
@@ -85,23 +84,26 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
   ];
 
   if (e.kind === 'committee') {
+    const heads = headNames(e.node);
     const vice = term.vices.find((v) => v.id === e.node.vice);
     const others = tree.terms.flatMap((t) => t.committees.filter((c) => e.node.name.trim() && same(c.name, e.node.name))
-      .map((c): Role => ({ entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role: c.person.trim() || UNKNOWN }))).reverse();
+      .map((c): Role => ({ entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role: headNames(c).join(', ') || UNKNOWN }))).reverse();
     const personButton = (name: string, note = '') => h('li', {},
       h('button', { type: 'button', onclick: () => o.openPerson(name) }, avatar(tree, name, 'small'), h('span', {}, name), note !== '' && h('small', {}, note)));
     return [...head, h('div', { className: 'body' }, h('h2', {}, e.node.name || 'Комитет без названия'),
       vice && h('p', { className: 'sub' }, `Куратор: ${vice.person.trim() || 'вице-президент, имя неизвестно'}`),
       h('section', {}, h('h3', {}, 'Состав'),
-        h('ul', { className: 'people' }, person ? personButton(person, 'глава') : h('li', { className: 'hint' }, 'Глава пока неизвестен'),
+        h('ul', { className: 'people' }, ...(heads.length ? heads.map((p) => personButton(p, 'глава')) : [h('li', { className: 'hint' }, 'Глава пока неизвестен')]),
           ...e.node.members.map((m) => personButton(m)))),
       ...story,
       others.length > 1 && h('section', {}, h('h3', {}, 'Кто руководил комитетом'), path(o, others, e.id)))];
   }
 
+  const person = e.node.person.trim();
   const list = person ? rolesOf(tree, person) : [];
   return [...head, h('div', { className: 'body' },
-    h('div', { className: 'person' }, avatar(tree, person, 'huge'), h('h2', {}, person || UNKNOWN)),
+    h('div', { className: 'person' }, avatar(tree, person, 'huge'), h('div', {}, h('h2', {}, person || UNKNOWN),
+      e.kind === 'vice' && e.node.area.trim() !== '' && h('p', { className: 'area' }, e.node.area))),
     ...story,
     list.length > 1 && h('section', {}, h('h3', {}, 'Путь в правительстве'), path(o, list, e.id)))];
 }

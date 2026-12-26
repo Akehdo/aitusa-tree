@@ -1,4 +1,4 @@
-import { UNKNOWN, hue, initials, norm, plural, portraitOf, type Entry, type Term, type Tree } from './data';
+import { UNKNOWN, headNames, hue, initials, norm, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
 import { layout, type Box, type Layout } from './layout';
 
@@ -71,8 +71,8 @@ export class Canvas {
 
   private card(tree: Tree, b: Box, selected: string, person: string) {
     const { entry: e } = b;
-    const mine = person !== '' && e.kind !== 'term' && [e.node.person, ...(e.kind === 'committee' ? e.node.members : [])].some((p) => norm(p) === person);
-    const empty = e.kind !== 'term' && !e.node.person.trim();
+    const mine = person !== '' && e.kind !== 'term' && [...peopleIn(e).map((p) => p.person), ...(e.kind === 'committee' ? e.node.members : [])].some((p) => norm(p) === person);
+    const empty = e.kind !== 'term' && !peopleIn(e).some((p) => p.person.trim());
     const cls = ['card', e.kind, empty && 'empty', e.id === selected && 'selected', mine && 'mine'].filter(Boolean).join(' ');
     return h('button', {
       type: 'button', className: cls, 'data-id': e.id, 'aria-pressed': String(e.id === selected),
@@ -86,19 +86,20 @@ export class Canvas {
     const photos = e.node.photos.length;
     const shots = photos > 0 && h('span', { className: 'shots' }, plural(photos, 'фото', 'фото', 'фото'));
     if (e.kind === 'term') return [h('span', { className: 'years' }, e.term.years)];
-    const name = e.node.person.trim() || UNKNOWN;
     if (e.kind === 'committee') {
-      const n = e.node.members.length;
+      const n = e.node.members.length, heads = headNames(e.node);
       return [
         h('strong', {}, e.node.name || 'Комитет без названия'),
-        h('span', { className: 'who' }, avatar(tree, e.node.person, 'small'), h('span', { className: 'name' }, name)),
+        h('span', { className: 'who' }, h('span', { className: 'faces' }, ...(heads.length ? heads : ['']).slice(0, 3).map((p) => avatar(tree, p, 'small'))),
+          h('span', { className: 'name' }, heads.join(', ') || UNKNOWN)),
         h('span', { className: 'meta' }, n ? plural(n, 'участник', 'участника', 'участников') : 'Участники не указаны', shots),
       ];
     }
     return [
       avatar(tree, e.node.person, e.kind === 'president' ? 'large' : ''),
-      h('span', { className: 'text' }, h('strong', {}, name),
-        h('span', { className: 'meta' }, e.kind === 'president' ? 'Президент' : 'Вице-президент', shots)),
+      h('span', { className: 'text' }, h('strong', {}, e.node.person.trim() || UNKNOWN),
+        h('span', { className: 'meta' }, e.kind === 'president' ? 'Президент' : 'Вице-президент', shots),
+        e.kind === 'vice' && e.node.area.trim() !== '' && h('span', { className: 'meta' }, e.node.area)),
     ];
   }
 
