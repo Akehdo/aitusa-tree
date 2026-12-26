@@ -1,5 +1,6 @@
 import { UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
+import { socials } from './links';
 import { layout, type Box, type Layout } from './layout';
 
 const MIN = 0.12, MAX = 1.6;
@@ -76,12 +77,20 @@ export class Canvas {
     const mine = person !== '' && e.kind !== 'term' && everyoneIn(e).some((p) => keyOf(p.person, e.id) === person);
     const empty = e.kind !== 'term' && !peopleIn(e).some((p) => p.person.trim());
     const cls = ['card', e.kind, empty && 'empty', e.id === selected && 'selected', mine && 'mine'].filter(Boolean).join(' ');
-    return h('button', {
-      type: 'button', className: cls, 'data-id': e.id, 'aria-pressed': String(e.id === selected),
-      style: `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;--h:${hue(tree, e.term)}`,
+    const face = this.face(tree, e);
+    // кнопка лежит слоем под содержимым: внутри неё ссылки на соцсети быть не могут
+    const hit = h('button', {
+      type: 'button', className: 'hit', 'data-id': e.id, 'aria-pressed': String(e.id === selected), 'aria-label': this.label(e),
       onclick: () => this.o.open(e.id),
       onfocus: (ev: Event) => { if ((ev.target as HTMLElement).matches(':focus-visible')) this.reveal(e.id); },
-    }, ...this.face(tree, e));
+    });
+    return h('div', { className: cls, style: `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;--h:${hue(tree, e.term)}` }, hit, ...face);
+  }
+
+  private label(e: Entry) {
+    if (e.kind === 'term') return `Созыв ${e.term.years}`;
+    if (e.kind === 'committee') return [e.node.name || 'Комитет без названия', headNames(e.node).join(', ') || UNKNOWN].join(': ');
+    return `${e.kind === 'president' ? 'Президент' : 'Вице-президент'}: ${e.node.person.trim() || UNKNOWN}`;
   }
 
   private face(tree: Tree, e: Entry): (Node | string | false)[] {
@@ -93,7 +102,7 @@ export class Canvas {
       return [
         h('strong', {}, e.node.name || 'Комитет без названия'),
         h('span', { className: 'heads' }, ...(heads.length ? heads : ['']).map((p) =>
-          h('span', { className: 'who' }, avatar(tree, p, e.id, 'small'), h('span', { className: 'name' }, p || UNKNOWN)))),
+          h('span', { className: 'who' }, avatar(tree, p, e.id, 'small'), h('span', { className: 'name' }, p || UNKNOWN), socials(tree, keyOf(p, e.id), p, true)))),
         h('span', { className: 'meta' }, n ? plural(n, 'участник', 'участника', 'участников') : 'Участники не указаны', shots),
       ];
     }
@@ -101,7 +110,8 @@ export class Canvas {
       avatar(tree, e.node.person, e.id, e.kind === 'president' ? 'large' : ''),
       h('span', { className: 'text' }, h('strong', {}, e.node.person.trim() || UNKNOWN),
         h('span', { className: 'meta' }, e.kind === 'president' ? 'Президент' : 'Вице-президент', shots),
-        e.kind === 'vice' && e.node.area.trim() !== '' && h('span', { className: 'meta' }, e.node.area)),
+        e.kind === 'vice' && e.node.area.trim() !== '' && h('span', { className: 'meta' }, e.node.area),
+        socials(tree, keyOf(e.node.person, e.id), e.node.person, true)),
     ];
   }
 

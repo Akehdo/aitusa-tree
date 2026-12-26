@@ -17,7 +17,7 @@ export const LINKS: Link[] = [
   {
     kind: 'linkedin', title: 'LinkedIn', example: 'linkedin.com/in/имя', host: /^([a-z]{2}\.)?linkedin\.com\/in\//i, nick: /^[\p{L}\d%-]{3,120}$/u,
     url: (n) => `https://www.linkedin.com/in/${n}/`,
-    icon: 'M4 9.5h3.5V20H4ZM5.750 4v.01M11 20V9.5h3.4V11c1.8-2.7 6.1-2 6.1 2.4V20H17v-5.6c0-2.7-2.6-2.5-2.6 0V20Z',
+    icon: 'M6 10.5V19M6 5.5v.01M11.5 19v-8.5M11.5 14.5c0-5 7-5 7 0V19',
   },
 ];
 
@@ -30,13 +30,19 @@ export function linkUrl(link: Link, value: string): string {
 
 const icon = (d: string) => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d }));
 
+/** Есть ли у человека хоть одна рабочая ссылка: от этого зависит высота карточки. */
+export const hasLinks = (tree: Tree, key: string) => {
+  const links = linksOf(tree, key);
+  return LINKS.some((l) => linkUrl(l, links[l.kind] ?? '') !== '');
+};
+
 /** Ссылки человека. add есть только в редакторе: там видно и незаполненные. */
 export function socials(tree: Tree, key: string, person: string, compact = false, add?: () => void) {
   const links = linksOf(tree, key);
   const items = LINKS.map((l) => {
     const href = linkUrl(l, links[l.kind] ?? '');
     if (href) {
-      return h('a', { className: 'social', href, target: '_blank', rel: 'noopener noreferrer', title: l.title, 'aria-label': `${l.title}: ${person}` },
+      return h('a', { className: 'social', href, target: '_blank', draggable: false, rel: 'noopener noreferrer', title: l.title, 'aria-label': `${l.title}: ${person}` },
         icon(l.icon), !compact && l.title);
     }
     return add && !compact && h('button', { type: 'button', className: 'social none', title: 'Видно только в редакторе', onclick: add }, icon(l.icon), `+ ${l.title}`);

@@ -1,7 +1,8 @@
-import { committeesOf, headNames, norm, vicesOf, type Committee, type Entry, type Term, type Tree, type Vice } from './data';
+import { committeesOf, headNames, keyOf, norm, vicesOf, type Committee, type Entry, type Term, type Tree, type Seat, type Vice } from './data';
+import { hasLinks } from './links';
 
 export const CARD_W = 284;
-const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64, LABEL_H = 32, HEAD_ROW = 31;
+const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64, LABEL_H = 32, HEAD_ROW = 31, LINKS_ROW = 30;
 const GAP = 18, COL = 364, LEVEL_GAP = 110, YEARS_GAP = 26, R = 14;
 /** Отступы: от вице-президентов до их комитетов и между направлениями. */
 const UNDER = 30, GROUP = 44;
@@ -59,25 +60,29 @@ export function layout(tree: Tree): Layout {
   let trunkFrom: { y: number; term: Term } | null = null;
 
   for (const term of tree.terms) {
-    const presY = y + YEARS_H + YEARS_GAP, cy = presY + PRES_H / 2;
+    // под именем нужна ещё строка, если у человека есть соцсети
+    const extra = (seat: Seat) => (hasLinks(tree, keyOf(seat.person, seat.id)) ? LINKS_ROW : 0);
+    const viceHeight = (v: Vice) => VICE_H + extra(v);
+    const presH = PRES_H + extra(term.president);
+    const presY = y + YEARS_H + YEARS_GAP, cy = presY + presH / 2;
     boxes.push({ entry: { kind: 'term', id: term.id, term, node: term }, x: -CARD_W / 2, y, w: CARD_W, h: YEARS_H });
-    boxes.push({ entry: { kind: 'president', id: term.president.id, term, node: term.president }, x: -CARD_W / 2, y: presY, w: CARD_W, h: PRES_H });
+    boxes.push({ entry: { kind: 'president', id: term.president.id, term, node: term.president }, x: -CARD_W / 2, y: presY, w: CARD_W, h: presH });
     if (trunkFrom) trunks.push({ y0: trunkFrom.y, y1: y, from: trunkFrom.term, to: term });
     trunks.push({ y0: y + YEARS_H, y1: presY, from: term, to: term });
-    trunkFrom = { y: presY + PRES_H, term };
+    trunkFrom = { y: presY + presH, term };
 
-    let bottom = presY + PRES_H;
+    let bottom = presY + presH;
     split(term).forEach((groups, side) => {
       const dir = side ? 1 : -1;
       const x = dir * COL - CARD_W / 2, inner = dir * (COL - CARD_W / 2), outer = dir * (COL + CARD_W / 2);
-      let top = cy - VICE_H / 2;
+      let top = cy - (groups[0]?.vices[0] ? viceHeight(groups[0].vices[0]) : VICE_H) / 2;
       groups.forEach((g, i) => {
         if (i) top += (g.area || g.committees.length ? GROUP : GAP) - GAP;
         const viceMids = g.vices.map((node) => {
-          const mid = top + VICE_H / 2;
-          boxes.push({ entry: { kind: 'vice', id: node.id, term, node }, x, y: top, w: CARD_W, h: VICE_H });
+          const height = viceHeight(node), mid = top + height / 2;
+          boxes.push({ entry: { kind: 'vice', id: node.id, term, node }, x, y: top, w: CARD_W, h: height });
           edges.push({ term, d: branch(dir * CARD_W / 2, cy, dir * (CARD_W / 2 + 40), inner, mid) });
-          top += VICE_H + GAP;
+          top += height + GAP;
           return mid;
         });
         if (g.vices.length && g.committees.length) top += UNDER - GAP;

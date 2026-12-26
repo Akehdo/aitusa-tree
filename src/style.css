@@ -46,12 +46,21 @@ small { font-size: 13px; color: var(--soft); }
 .card .text { display: grid; gap: 4px; min-width: 0; flex: 1; }
 .meta { font-size: 13px; color: var(--soft); display: flex; gap: 10px; justify-content: space-between; width: 100%; white-space: nowrap; }
 .shots { color: oklch(0.84 0.09 var(--h)); }
+.hit { position: absolute; inset: 0; border-radius: inherit; }
+.card > :not(.hit) { position: relative; pointer-events: none; }
+.card .social { pointer-events: auto; }
+.card .compact .social { width: 28px; min-height: 28px; border-radius: 8px; color: oklch(0.86 0.06 var(--h)); }
+.card .compact .social svg { width: 18px; height: 18px; }
+.card .compact .social:hover { background: oklch(0.45 0.07 var(--h)); color: var(--text); }
+.card .text .socials { margin-left: -5px; }
+.card .who .socials { margin: -1px 0 -1px auto; }
 .card.president { background: oklch(0.33 0.045 var(--h)); border-color: oklch(0.55 0.08 var(--h)); }
 .card.president:hover { background: oklch(0.37 0.05 var(--h)); }
 .card.president strong { font-size: 18px; }
 .card.president .meta { color: oklch(0.86 0.04 var(--h)); }
 .card.committee { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px; }
 
+.heads { width: 100%; }
 .who { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .who .name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .heads { display: grid; gap: 5px; max-width: 100%; }
