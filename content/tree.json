@@ -27,6 +27,15 @@
           "was": "",
           "changed": "",
           "photos": []
+        },
+        {
+          "id": "2026-secretary-2",
+          "person": "Мадина",
+          "portrait": "",
+          "links": {},
+          "was": "",
+          "changed": "",
+          "photos": []
         }
       ],
       "vices": [
@@ -514,7 +523,9 @@
           "id": "2025-vice-2",
           "person": "Расул Абилина",
           "portrait": "",
-          "links": {},
+          "links": {
+            "instagram": "@mnepoxvawe"
+          },
           "area": "",
           "was": "",
           "changed": "",
@@ -537,7 +548,9 @@
             {
               "person": "Дима",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@cumpanion_"
+              }
             }
           ],
           "members": [
@@ -635,7 +648,9 @@
             {
               "person": "Ильяс",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@_carnfes_"
+              }
             }
           ],
           "members": [
