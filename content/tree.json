@@ -99,7 +99,10 @@
             {
               "person": "Руслан",
               "portrait": "",
-              "links": {}
+              "links": {
+                "telegram": "@Akend0",
+                "instagram": "@_ruslankadirov"
+              }
             }
           ],
           "members": [
