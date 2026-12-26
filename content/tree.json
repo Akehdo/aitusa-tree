@@ -76,13 +76,17 @@
             {
               "person": "Данияр",
               "portrait": "",
-              "links": {},
+              "links": {
+                "instagram": "@hpns47"
+              },
               "post": "Староста 3 курса"
             },
             {
               "person": "Алиби",
               "portrait": "",
-              "links": {},
+              "links": {
+                "instagram": "@ai_nevergivesup"
+              },
               "post": "Староста 2 курса"
             },
             {
@@ -485,7 +489,9 @@
         "id": "2025-president",
         "person": "Айша Жолдасбекова",
         "portrait": "",
-        "links": {},
+        "links": {
+          "instagram": "@mam1rhanova"
+        },
         "was": "",
         "changed": "",
         "photos": []
@@ -496,7 +502,9 @@
           "id": "2025-vice-1",
           "person": "Томирис Сапуанова",
           "portrait": "",
-          "links": {},
+          "links": {
+            "instagram": "@i.tarli"
+          },
           "area": "",
           "was": "",
           "changed": "",
@@ -522,7 +530,9 @@
             {
               "person": "Юникей",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@yeunikey"
+              }
             },
             {
               "person": "Дима",
@@ -591,7 +601,9 @@
             {
               "person": "Акылжан",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@akylkhn"
+              }
             }
           ],
           "members": [
@@ -689,7 +701,9 @@
             {
               "person": "Айжан Альбек",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@blllister"
+              }
             }
           ],
           "members": [
