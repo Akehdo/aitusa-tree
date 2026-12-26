@@ -33,7 +33,7 @@
         },
         {
           "id": "2026-vice-2",
-          "person": "Линара Ермакова",
+          "person": "Линара Ермекова",
           "portrait": "",
           "links": {
             "instagram": "@linrmkv"
@@ -311,17 +311,147 @@
           ],
           "members": [
             {
-              "person": "Тест1",
+              "person": "Чингис Адилов",
               "portrait": "",
               "links": {}
             },
             {
-              "person": "Тест2",
+              "person": "Карим Альмуханов",
               "portrait": "",
               "links": {}
             },
             {
-              "person": "Тест3",
+              "person": "Сауле Арисланова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Айсана Ашкенова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Аделя Байсалова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Нұрлан Белгібай",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Айганым Бостанбаева",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Владислав Вебер",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Малика Дюзеева",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Линара Ермекова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Адилет Жакубай",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Санжар Жунисбай",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Асанали Кангереев",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Эмиль Кожонов",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Айганым Коргамбек",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Виталий Крылов",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Аружан Максут",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Арман Нышанбайұлы",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Инкар Отызбаева",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Малика Охаещечка",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Арина Пугачёва",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Мансур Рашид",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Шади Сердалина",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Айхал Соров",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Молдир Талгаткызы",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Амина Темеш",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Мадина Тулегенова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Салтанат Умбеталина",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Димаш Шаймерденов",
               "portrait": "",
               "links": {}
             }
