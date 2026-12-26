@@ -1,0 +1,117 @@
+import { avatar } from './canvas';
+import { UNKNOWN, hue, plural, roles, same, startYear, type Entry, type Photo, type Role, type Tree } from './data';
+import { h } from './dom';
+
+export interface PanelOptions {
+  tree: Tree;
+  open(id: string): void;
+  openPerson(name: string): void;
+  close(): void;
+  edit?(id: string): void;
+}
+
+const closeButton = (o: PanelOptions) =>
+  h('button', { type: 'button', className: 'icon', 'aria-label': 'Закрыть', onclick: o.close }, '×');
+
+function path(o: PanelOptions, list: Role[], current = '') {
+  return h('ol', { className: 'path' }, ...list.map((r) =>
+    h('li', { style: `--h:${hue(o.tree, r.entry.term)}` },
+      h('button', { type: 'button', 'aria-current': String(r.entry.id === current), onclick: () => o.open(r.entry.id) },
+        h('span', {}, r.role), h('small', {}, r.entry.term.years)))));
+}
+
+const rolesOf = (tree: Tree, person: string) =>
+  roles(tree).filter((r) => same(r.person, person)).sort((a, b) => startYear(a.entry.term) - startYear(b.entry.term));
+
+const text = (title: string, value: string) => value.trim() !== '' && h('section', {}, h('h3', {}, title),
+  ...value.trim().split(/\n\s*\n/).map((p) => h('p', {}, p)));
+
+function gallery(photos: Photo[], label: string) {
+  return photos.length > 0 && h('section', {}, h('h3', {}, 'Фото'), h('div', { className: 'gallery' }, ...photos.map((p, i) =>
+    h('button', { type: 'button', 'aria-label': p.caption || `${label}, фото ${i + 1}`, onclick: () => lightbox(photos, i) },
+      h('img', { src: p.src, alt: '', loading: 'lazy' })))));
+}
+
+export function lightbox(photos: Photo[], index: number) {
+  const box = document.querySelector<HTMLDialogElement>('#box')!;
+  const show = (i: number) => {
+    index = (i + photos.length) % photos.length;
+    const p = photos[index];
+    const many = photos.length > 1;
+    const nav = (step: number, label: string, sign: string) =>
+      many && h('button', { type: 'button', className: `icon turn ${step < 0 ? 'prev' : 'next'}`, 'aria-label': label, onclick: () => show(index + step) }, sign);
+    box.replaceChildren(
+      h('figure', {}, h('img', { src: p.src, alt: p.caption || `Фото ${index + 1}` }),
+        h('figcaption', {}, p.caption, many && h('small', {}, `${index + 1} из ${photos.length}`))),
+      nav(-1, 'Предыдущее фото', '‹') || '', nav(1, 'Следующее фото', '›') || '',
+      h('button', { type: 'button', className: 'icon shut', 'aria-label': 'Закрыть фото', onclick: () => box.close() }, '×'));
+    // кнопки пересозданы: возвращаем фокус в окно, иначе стрелки перестанут работать
+    if (box.open) box.focus();
+  };
+  box.onkeydown = (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  };
+  box.onclick = (e) => { if (e.target === box || (e.target as HTMLElement).tagName === 'FIGURE') box.close(); };
+  show(index);
+  if (!box.open) { box.tabIndex = -1; box.showModal(); box.focus(); }
+}
+
+export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
+  const { tree } = o, { term, node } = e;
+  const edit = o.edit && h('button', { type: 'button', className: 'btn', onclick: () => o.edit!(e.id) }, 'Изменить');
+  const blank = !node.was.trim() && !node.changed.trim() && !node.photos.length;
+  const story = [
+    text('Что было', node.was), text('Что изменилось', node.changed),
+    gallery(node.photos, e.kind === 'term' ? term.years : term.years),
+    blank && h('p', { className: 'hint' }, 'Об этом пока ничего не записано.'),
+  ];
+
+  if (e.kind === 'term') {
+    const people = new Set(roles(tree).filter((r) => r.entry.term === term).map((r) => r.person.toLocaleLowerCase('ru')));
+    return [
+      h('header', {}, h('p', { className: 'kicker' }, 'Созыв'), edit || '', closeButton(o)),
+      h('div', { className: 'body' }, h('h2', { className: 'big' }, term.years),
+        h('p', { className: 'sub' }, `${plural(term.committees.length, 'комитет', 'комитета', 'комитетов')}, ${plural(people.size, 'человек', 'человека', 'человек')} в древе`), ...story),
+    ];
+  }
+
+  const role = e.kind === 'president' ? 'Президент' : e.kind === 'vice' ? 'Вице-президент' : 'Комитет';
+  const person = e.node.person.trim();
+  const head = [
+    h('header', {},
+      h('p', { className: 'kicker' }, `${role}, `, h('button', { type: 'button', className: 'link', onclick: () => o.open(term.id) }, term.years)),
+      edit || '', closeButton(o)),
+  ];
+
+  if (e.kind === 'committee') {
+    const vice = term.vices.find((v) => v.id === e.node.vice);
+    const others = tree.terms.flatMap((t) => t.committees.filter((c) => e.node.name.trim() && same(c.name, e.node.name))
+      .map((c): Role => ({ entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role: c.person.trim() || UNKNOWN }))).reverse();
+    const personButton = (name: string, note = '') => h('li', {},
+      h('button', { type: 'button', onclick: () => o.openPerson(name) }, avatar(tree, name, 'small'), h('span', {}, name), note !== '' && h('small', {}, note)));
+    return [...head, h('div', { className: 'body' }, h('h2', {}, e.node.name || 'Комитет без названия'),
+      vice && h('p', { className: 'sub' }, `Куратор: ${vice.person.trim() || 'вице-президент, имя неизвестно'}`),
+      h('section', {}, h('h3', {}, 'Состав'),
+        h('ul', { className: 'people' }, person ? personButton(person, 'глава') : h('li', { className: 'hint' }, 'Глава пока неизвестен'),
+          ...e.node.members.map((m) => personButton(m)))),
+      ...story,
+      others.length > 1 && h('section', {}, h('h3', {}, 'Кто руководил комитетом'), path(o, others, e.id)))];
+  }
+
+  const list = person ? rolesOf(tree, person) : [];
+  return [...head, h('div', { className: 'body' },
+    h('div', { className: 'person' }, avatar(tree, person, 'huge'), h('h2', {}, person || UNKNOWN)),
+    ...story,
+    list.length > 1 && h('section', {}, h('h3', {}, 'Путь в правительстве'), path(o, list, e.id)))];
+}
+
+export function personPanel(o: PanelOptions, person: string): HTMLElement[] {
+  const list = rolesOf(o.tree, person);
+  return [
+    h('header', {}, h('p', { className: 'kicker' }, 'Человек'), closeButton(o)),
+    h('div', { className: 'body' },
+      h('div', { className: 'person' }, avatar(o.tree, person, 'huge'), h('h2', {}, person)),
+      list.length ? h('section', {}, h('h3', {}, 'Путь в правительстве'), path(o, list)) : h('p', { className: 'hint' }, 'Этого человека пока нет в древе.')),
+  ];
+}

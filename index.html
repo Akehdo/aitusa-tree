@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Древо AITUSA</title>
+    <meta name="description" content="Хронология студенческого правительства: президенты, вице-президенты, комитеты и участники всех созывов" />
+    <meta name="theme-color" content="#171a20" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23171a20'/><path d='M16 28V9M16 21H8v-6M16 17h8v-6' fill='none' stroke='%239fd0a0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='7' r='3.5' fill='%238cc8f0'/></svg>" />
+  </head>
+  <body>
+    <header class="top">
+      <h1 id="title"></h1>
+      <div class="search">
+        <input id="search" type="search" placeholder="Найти человека или комитет" aria-label="Найти человека или комитет"
+          role="combobox" aria-expanded="false" aria-controls="found" autocomplete="off" />
+        <ul id="found" role="listbox" aria-label="Результаты поиска" hidden></ul>
+      </div>
+      <p id="status" role="status"></p>
+    </header>
+    <main id="canvas" aria-label="Древо созывов"></main>
+    <nav id="years" aria-label="Созывы"></nav>
+    <div class="zoom" role="group" aria-label="Масштаб">
+      <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+      <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+      <button type="button" id="zoom-fit">Всё древо</button>
+    </div>
+    <aside id="panel" aria-label="Подробности" tabindex="-1" hidden></aside>
+    <dialog id="box" aria-label="Просмотр фотографии"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

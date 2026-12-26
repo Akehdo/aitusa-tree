@@ -1,0 +1,4 @@
+node_modules
+dist
+content/*.tmp
+public/photos/demo-*

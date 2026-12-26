@@ -1,0 +1,242 @@
+{
+  "title": "Древо AITUSA",
+  "terms": [
+    {
+      "id": "2026",
+      "years": "2026–2027",
+      "was": "",
+      "changed": "",
+      "photos": [],
+      "president": {
+        "id": "2026-president",
+        "person": "",
+        "portrait": "",
+        "was": "",
+        "changed": "",
+        "photos": []
+      },
+      "vices": [
+        {
+          "id": "2026-vice-1",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-vice-2",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
+      "committees": [
+        {
+          "id": "2026-committee-1",
+          "name": "Комитет 1",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-committee-2",
+          "name": "Комитет 2",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-committee-3",
+          "name": "Комитет 3",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-committee-4",
+          "name": "Комитет 4",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "2025",
+      "years": "2025–2026",
+      "was": "",
+      "changed": "",
+      "photos": [],
+      "president": {
+        "id": "2025-president",
+        "person": "",
+        "portrait": "",
+        "was": "",
+        "changed": "",
+        "photos": []
+      },
+      "vices": [
+        {
+          "id": "2025-vice-1",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-vice-2",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
+      "committees": [
+        {
+          "id": "2025-committee-1",
+          "name": "Комитет 1",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-committee-2",
+          "name": "Комитет 2",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-committee-3",
+          "name": "Комитет 3",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-committee-4",
+          "name": "Комитет 4",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "2024",
+      "years": "2024–2025",
+      "was": "",
+      "changed": "",
+      "photos": [],
+      "president": {
+        "id": "2024-president",
+        "person": "",
+        "portrait": "",
+        "was": "",
+        "changed": "",
+        "photos": []
+      },
+      "vices": [
+        {
+          "id": "2024-vice-1",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2024-vice-2",
+          "person": "",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
+      "committees": [
+        {
+          "id": "2024-committee-1",
+          "name": "Комитет 1",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2024-committee-2",
+          "name": "Комитет 2",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2024-committee-3",
+          "name": "Комитет 3",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2024-committee-4",
+          "name": "Комитет 4",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    }
+  ]
+}

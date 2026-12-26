@@ -1,0 +1,210 @@
+{
+  "title": "Древо AITUSA, демо",
+  "terms": [
+    {
+      "id": "d26",
+      "years": "2026–2027",
+      "was": "Демо-текст: чем запомнился этот созыв, какие события провели, с чем боролись.",
+      "changed": "Демо-текст: что после этого созыва стало по-другому.",
+      "photos": [],
+      "president": {
+        "id": "d26p",
+        "person": "Айгерім Примерова",
+        "portrait": "",
+        "was": "Демо-текст: с чего начался этот год.\n\nВторой абзац, чтобы проверить переносы.",
+        "changed": "Демо-текст: что удалось поменять.",
+        "photos": []
+      },
+      "vices": [
+        {
+          "id": "d26v1",
+          "person": "Данияр Образцов",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d26v2",
+          "person": "Әсел Үлгіқызы",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
+      "committees": [
+        {
+          "id": "d26c1",
+          "name": "Культурный комитет",
+          "person": "Тимур Тестов",
+          "portrait": "",
+          "members": [
+            "Мадина Пробная",
+            "Алишер Шаблонов",
+            "Камила Демо"
+          ],
+          "vice": "d26v1",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d26c2",
+          "name": "Спортивный комитет",
+          "person": "Ержан Макетов",
+          "portrait": "",
+          "members": [
+            "Олжас Черновик"
+          ],
+          "vice": "d26v1",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d26c3",
+          "name": "Медиакомитет",
+          "person": "Мадина Пробная",
+          "portrait": "",
+          "members": [],
+          "vice": "d26v2",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d26c4",
+          "name": "Комитет академической поддержки и качества",
+          "person": "Константин Длинно-Фамильный-Примеров",
+          "portrait": "",
+          "members": [
+            "Камила Демо",
+            "Сергей Заглушкин"
+          ],
+          "vice": "d26v2",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d26c5",
+          "name": "Внешние связи",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "d26v2",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "d25",
+      "years": "2025–2026",
+      "was": "",
+      "changed": "",
+      "photos": [],
+      "president": {
+        "id": "d25p",
+        "person": "Нұрлан Эталонов",
+        "portrait": "",
+        "was": "",
+        "changed": "",
+        "photos": []
+      },
+      "vices": [
+        {
+          "id": "d25v1",
+          "person": "Айгерім Примерова",
+          "portrait": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
+      "committees": [
+        {
+          "id": "d25c1",
+          "name": "Культурный комитет",
+          "person": "Данияр Образцов",
+          "portrait": "",
+          "members": [
+            "Тимур Тестов",
+            "Әсел Үлгіқызы"
+          ],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d25c2",
+          "name": "Спортивный комитет",
+          "person": "Ержан Макетов",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d25c3",
+          "name": "Медиакомитет",
+          "person": "",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "d24",
+      "years": "2024–2025",
+      "was": "",
+      "changed": "",
+      "photos": [],
+      "president": {
+        "id": "d24p",
+        "person": "",
+        "portrait": "",
+        "was": "",
+        "changed": "",
+        "photos": []
+      },
+      "vices": [],
+      "committees": [
+        {
+          "id": "d24c1",
+          "name": "Культурный комитет",
+          "person": "Нұрлан Эталонов",
+          "portrait": "",
+          "members": [
+            "Айгерім Примерова",
+            "Данияр Образцов"
+          ],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "d24c2",
+          "name": "Медиакомитет",
+          "person": "Сергей Заглушкин",
+          "portrait": "",
+          "members": [],
+          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ]
+    }
+  ]
+}
