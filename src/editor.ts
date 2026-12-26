@@ -102,7 +102,6 @@ export class Editor {
     if (e.kind === 'term') tree.terms = tree.terms.filter((t) => t !== e.term);
     if (e.kind === 'vice') {
       e.term.vices = e.term.vices.filter((v) => v !== e.node);
-      for (const c of e.term.committees) if (c.vice === e.id) c.vice = '';
     }
     if (e.kind === 'committee') e.term.committees = e.term.committees.filter((c) => c !== e.node);
     this.host.close();
@@ -114,8 +113,8 @@ export class Editor {
     const reopen = () => host.open(e.id, true);
     const field = (label: string, control: HTMLElement, note = '') =>
       h('label', { className: 'field' }, h('span', {}, label), control, note !== '' && h('small', {}, note));
-    const input = (label: string, value: string, set: (v: string) => void, props = {}) =>
-      field(label, h('input', { value, ...props, oninput: (ev: Event) => { set((ev.target as HTMLInputElement).value); this.changed(); } }));
+    const input = (label: string, value: string, set: (v: string) => void, props = {}, note = '') =>
+      field(label, h('input', { value, ...props, oninput: (ev: Event) => { set((ev.target as HTMLInputElement).value); this.changed(); } }), note);
     const area = (label: string, value: string, rows: number, set: (v: string) => void, note = '') =>
       field(label, h('textarea', { value, rows, oninput: (ev: Event) => { set((ev.target as HTMLTextAreaElement).value); this.changed(); } }), note);
     const picker = (label: string, multiple: boolean, done: (src: string) => void) =>
@@ -125,7 +124,8 @@ export class Editor {
       }));
 
     const names = [...new Set(roles(host.tree).map((r) => r.person.trim()))].sort((a, b) => a.localeCompare(b, 'ru'));
-    const known = h('datalist', { id: 'names' }, ...names.map((n) => h('option', { value: n })));
+    const areas = [...new Set(host.tree.terms.flatMap((t) => [...t.vices, ...t.committees]).map((x) => x.area.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
+    const known = h('div', { hidden: true }, h('datalist', { id: 'areas' }, ...areas.map((a) => h('option', { value: a }))), h('datalist', { id: 'names' }, ...names.map((n) => h('option', { value: n }))));
 
     const story = [
       area('Что было', node.was, 5, (v) => { node.was = v; }, 'Пустая строка начинает новый абзац.'),
@@ -159,6 +159,7 @@ export class Editor {
       const c = e.node;
       fields = [
         input('Название комитета', c.name, (v) => { c.name = v; }),
+        input('Направление', c.area, (v) => { c.area = v; }, { list: 'areas' }, 'Комитет встанет под вице-президентов с таким же направлением.'),
         h('fieldset', {}, h('legend', {}, 'Главы комитета'),
           ...c.heads.map((p, i) => h('div', { className: 'head' },
             h('input', { value: p.person, list: 'names', placeholder: 'Имя и фамилия', 'aria-label': `Глава ${i + 1}, имя и фамилия`, oninput: (ev: Event) => { p.person = (ev.target as HTMLInputElement).value; this.changed(); } }),
@@ -168,16 +169,13 @@ export class Editor {
             }, 'Удалить главу')))),
           h('button', { type: 'button', className: 'btn', onclick: () => { c.heads.push({ person: '', portrait: '' }); this.changed(); reopen(); } }, '+ Глава')),
         area('Участники', c.members.join('\n'), 5, (v) => { c.members = v.split('\n').map((x) => x.trim()).filter(Boolean); }, 'По одному человеку на строку.'),
-        term.vices.length > 0 && field('Куратор из вице-президентов', h('select', { onchange: (ev: Event) => { c.vice = (ev.target as HTMLSelectElement).value; this.changed(); } },
-          h('option', { value: '' }, 'Неизвестно или никто'),
-          ...term.vices.map((v, i) => h('option', { value: v.id, selected: v.id === c.vice }, v.person.trim() || `Вице-президент ${i + 1}`)))),
         ...story, danger('Удалить комитет', `Удалить «${c.name || 'Комитет без названия'}» вместе с текстами и фото? Вернуть не получится.`),
       ];
     } else {
       const n = e.node;
       fields = [
         input('Имя и фамилия', n.person, (v) => { n.person = v; }, { list: 'names' }),
-        e.kind === 'vice' && input('Направление', e.node.area, (v) => { e.node.area = v; }, { placeholder: 'Например, Социальная деятельность' }),
+        e.kind === 'vice' && input('Направление', e.node.area, (v) => { e.node.area = v; }, { list: 'areas', placeholder: 'Например, Социальная деятельность' }),
         portrait(n), ...story,
         e.kind === 'vice' && danger('Удалить вице-президента', `Удалить: ${n.person || UNKNOWN}? Тексты и фото тоже пропадут.`),
       ];

@@ -46,54 +46,54 @@
       ],
       "committees": [
         {
-          "id": "2026-culture",
-          "name": "Культурно-массовый комитет",
+          "id": "2026-academic",
+          "name": "Академический комитет",
+          "area": "Академическая деятельность",
           "heads": [
+            {
+              "person": "Данияр",
+              "portrait": ""
+            },
+            {
+              "person": "Алиби",
+              "portrait": ""
+            },
             {
               "person": "Айдана",
               "portrait": ""
-            },
-            {
-              "person": "Муслим",
-              "portrait": ""
             }
           ],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
-          "id": "2026-social",
-          "name": "Социальный комитет",
+          "id": "2026-digital",
+          "name": "Цифровизация",
+          "area": "Академическая деятельность",
           "heads": [
             {
-              "person": "Салтанат",
-              "portrait": ""
-            },
-            {
-              "person": "Ерназар",
+              "person": "Руслан",
               "portrait": ""
             }
           ],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
-          "id": "2026-external",
-          "name": "Внешние связи",
+          "id": "2026-science",
+          "name": "Комитет научно-инновационной деятельности",
+          "area": "Академическая деятельность",
           "heads": [
             {
-              "person": "Томирис Сартбаева",
+              "person": "Айганым",
               "portrait": ""
             }
           ],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
@@ -101,6 +101,7 @@
         {
           "id": "2026-media",
           "name": "СМИ",
+          "area": "Социальная деятельность",
           "heads": [
             {
               "person": "Дания",
@@ -116,37 +117,59 @@
             }
           ],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
-          "id": "2026-science",
-          "name": "Комитет научно-инновационной деятельности",
+          "id": "2026-external",
+          "name": "Внешние связи",
+          "area": "Социальная деятельность",
           "heads": [
             {
-              "person": "Айганым",
+              "person": "Томирис Сартбаева",
               "portrait": ""
             }
           ],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
         },
         {
-          "id": "2026-digital",
-          "name": "Цифровизация",
+          "id": "2026-social",
+          "name": "Социальный комитет",
+          "area": "Социальная деятельность",
           "heads": [
             {
-              "person": "Руслан",
+              "person": "Салтанат",
+              "portrait": ""
+            },
+            {
+              "person": "Ерназар",
               "portrait": ""
             }
           ],
           "members": [],
-          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2026-culture",
+          "name": "Культурно-массовый комитет",
+          "area": "Социальная деятельность",
+          "heads": [
+            {
+              "person": "Айдана",
+              "portrait": ""
+            },
+            {
+              "person": "Муслим",
+              "portrait": ""
+            }
+          ],
+          "members": [],
           "was": "",
           "changed": "",
           "photos": []
@@ -189,83 +212,9 @@
       ],
       "committees": [
         {
-          "id": "2025-culture",
-          "name": "Культурно-массовый комитет",
-          "heads": [
-            {
-              "person": "Айжан Альбек",
-              "portrait": ""
-            }
-          ],
-          "members": [],
-          "vice": "",
-          "was": "",
-          "changed": "",
-          "photos": []
-        },
-        {
-          "id": "2025-social",
-          "name": "Социальный комитет",
-          "heads": [
-            {
-              "person": "Салтанат Сергеева",
-              "portrait": ""
-            }
-          ],
-          "members": [],
-          "vice": "",
-          "was": "",
-          "changed": "",
-          "photos": []
-        },
-        {
-          "id": "2025-external",
-          "name": "Внешние связи",
-          "heads": [
-            {
-              "person": "Ильяс",
-              "portrait": ""
-            }
-          ],
-          "members": [],
-          "vice": "",
-          "was": "",
-          "changed": "",
-          "photos": []
-        },
-        {
-          "id": "2025-media",
-          "name": "СМИ",
-          "heads": [
-            {
-              "person": "Акылжан",
-              "portrait": ""
-            }
-          ],
-          "members": [],
-          "vice": "",
-          "was": "",
-          "changed": "",
-          "photos": []
-        },
-        {
-          "id": "2025-science",
-          "name": "Комитет научно-инновационной деятельности",
-          "heads": [
-            {
-              "person": "Темирлан",
-              "portrait": ""
-            }
-          ],
-          "members": [],
-          "vice": "",
-          "was": "",
-          "changed": "",
-          "photos": []
-        },
-        {
           "id": "2025-digital",
           "name": "Цифровизация",
+          "area": "Академическая деятельность",
           "heads": [
             {
               "person": "Юникей",
@@ -277,7 +226,81 @@
             }
           ],
           "members": [],
-          "vice": "",
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-science",
+          "name": "Комитет научно-инновационной деятельности",
+          "area": "Академическая деятельность",
+          "heads": [
+            {
+              "person": "Темирлан",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-media",
+          "name": "СМИ",
+          "area": "Социальная деятельность",
+          "heads": [
+            {
+              "person": "Акылжан",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-external",
+          "name": "Внешние связи",
+          "area": "Социальная деятельность",
+          "heads": [
+            {
+              "person": "Ильяс",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-social",
+          "name": "Социальный комитет",
+          "area": "Социальная деятельность",
+          "heads": [
+            {
+              "person": "Салтанат Сергеева",
+              "portrait": ""
+            }
+          ],
+          "members": [],
+          "was": "",
+          "changed": "",
+          "photos": []
+        },
+        {
+          "id": "2025-culture",
+          "name": "Культурно-массовый комитет",
+          "area": "Социальная деятельность",
+          "heads": [
+            {
+              "person": "Айжан Альбек",
+              "portrait": ""
+            }
+          ],
+          "members": [],
           "was": "",
           "changed": "",
           "photos": []
@@ -322,9 +345,9 @@
         {
           "id": "2024-committee-1",
           "name": "Комитет 1",
+          "area": "",
           "heads": [],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
@@ -332,9 +355,9 @@
         {
           "id": "2024-committee-2",
           "name": "Комитет 2",
+          "area": "",
           "heads": [],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
@@ -342,9 +365,9 @@
         {
           "id": "2024-committee-3",
           "name": "Комитет 3",
+          "area": "",
           "heads": [],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []
@@ -352,9 +375,9 @@
         {
           "id": "2024-committee-4",
           "name": "Комитет 4",
+          "area": "",
           "heads": [],
           "members": [],
-          "vice": "",
           "was": "",
           "changed": "",
           "photos": []

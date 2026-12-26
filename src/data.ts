@@ -11,8 +11,8 @@ export interface Committee extends Story {
   name: string;
   heads: Person[];
   members: string[];
-  /** id вице-президента, который курирует комитет; пусто, если неизвестно */
-  vice: string;
+  /** Направление: по нему комитет встаёт под своих вице-президентов; пусто, если неизвестно */
+  area: string;
 }
 export interface Term extends Story {
   id: string;
@@ -29,7 +29,7 @@ export type Entry =
   | { kind: 'vice'; id: string; term: Term; node: Vice }
   | { kind: 'committee'; id: string; term: Term; node: Committee };
 
-export interface Role { entry: Entry; person: string; role: string }
+export interface Role { entry: Entry; person: string; role: string; key: string }
 
 export const UNKNOWN = 'Имя пока неизвестно';
 
@@ -58,8 +58,20 @@ export function entries(tree: Tree): Entry[] {
 export const same = (a: string, b: string) => norm(a) === norm(b);
 export const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toLocaleLowerCase('ru').replace(/ё/g, 'е');
 
+/**
+ * Ключ человека. По имени и фамилии он один во всех созывах; одно имя без фамилии
+ * действует только внутри своей карточки, чтобы не склеивать тёзок.
+ */
+export const keyOf = (person: string, entryId: string) => {
+  const name = norm(person);
+  return !name || name.includes(' ') ? name : `${name}@${entryId}`;
+};
+
+export const vicesOf = (term: Term, area: string) => (area.trim() ? term.vices.filter((v) => same(v.area, area)) : []);
+export const committeesOf = (term: Term, area: string) => (area.trim() ? term.committees.filter((c) => same(c.area, area)) : []);
+
 export function roles(tree: Tree): Role[] {
-  return entries(tree).flatMap((entry): Role[] => {
+  return entries(tree).flatMap((entry): Omit<Role, 'key'>[] => {
     if (entry.kind === 'term') return [];
     if (entry.kind === 'president') return [{ entry, person: entry.node.person, role: 'Президент' }];
     if (entry.kind === 'vice') return [{ entry, person: entry.node.person, role: entry.node.area.trim() ? `Вице-президент, ${lower(entry.node.area.trim())}` : 'Вице-президент' }];
@@ -68,7 +80,7 @@ export function roles(tree: Tree): Role[] {
       ...entry.node.heads.map(({ person }) => ({ entry, person, role: `${name}, глава` })),
       ...entry.node.members.map((person) => ({ entry, person, role: `${name}, участник` })),
     ];
-  }).filter((r) => r.person.trim());
+  }).filter((r) => r.person.trim()).map((r) => ({ ...r, key: keyOf(r.person, r.entry.id) }));
 }
 
 const lower = (s: string) => s[0].toLocaleLowerCase('ru') + s.slice(1);
@@ -78,10 +90,11 @@ export const peopleIn = (e: Entry): Person[] => (e.kind === 'term' ? [] : e.kind
 
 export const headNames = (c: Committee) => c.heads.map((p) => p.person.trim()).filter(Boolean);
 
-export function portraitOf(tree: Tree, person: string): string {
-  if (!person.trim()) return '';
+export function portraitOf(tree: Tree, person: string, entryId: string): string {
+  const key = keyOf(person, entryId);
+  if (!key) return '';
   for (const e of entries(tree)) {
-    const found = peopleIn(e).find((p) => p.portrait && same(p.person, person));
+    const found = peopleIn(e).find((p) => p.portrait && keyOf(p.person, e.id) === key);
     if (found) return found.portrait;
   }
   return '';
@@ -109,7 +122,7 @@ const uid = () => Math.random().toString(36).slice(2, 8);
 const story = (): Story => ({ was: '', changed: '', photos: [] });
 export const newSeat = (): Seat => ({ id: uid(), person: '', portrait: '', ...story() });
 export const newVice = (): Vice => ({ ...newSeat(), area: '' });
-export const newCommittee = (): Committee => ({ id: uid(), name: '', heads: [{ person: '', portrait: '' }], members: [], vice: '', ...story() });
+export const newCommittee = (): Committee => ({ id: uid(), name: '', heads: [{ person: '', portrait: '' }], members: [], area: '', ...story() });
 export const newTerm = (start: number): Term => ({
   id: uid(), years: `${start}–${start + 1}`, ...story(), president: newSeat(), vices: [], committees: [],
 });

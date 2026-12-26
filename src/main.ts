@@ -1,7 +1,7 @@
 import '@fontsource-variable/golos-text';
 import './style.css';
 import { Canvas } from './canvas';
-import { entries, load, norm, roles, type Entry, type Tree } from './data';
+import { entries, keyOf, load, norm, roles, type Entry, type Tree } from './data';
 import { h } from './dom';
 import type { Editor } from './editor';
 import { entryPanel, personPanel, type PanelOptions } from './panel';
@@ -59,12 +59,12 @@ async function start() {
   function redraw() {
     const { id, person } = selection();
     const e = find(id);
-    canvas.render(tree, id, norm(person || (e && (e.kind === 'president' || e.kind === 'vice') ? e.node.person : '')));
+    canvas.render(tree, id, person || (e && (e.kind === 'president' || e.kind === 'vice') ? keyOf(e.node.person, e.id) : ''));
   }
 
   const options: PanelOptions = {
     tree, open, close,
-    openPerson: (name) => { editing = false; go(PERSON + encodeURIComponent(name)); },
+    openPerson: (key) => { editing = false; go(PERSON + encodeURIComponent(key)); },
     edit: import.meta.env.DEV ? (id) => open(id, true) : undefined,
   };
 
@@ -84,7 +84,7 @@ async function start() {
     if (e?.kind === 'term') canvas.toTerm(id, instant);
     else if (e) instant ? canvas.center(id, true) : canvas.reveal(id);
     else if (person) {
-      const last = roles(tree).find((r) => norm(r.person) === norm(person));
+      const last = roles(tree).find((r) => r.key === person);
       if (last) canvas.center(last.entry.id, instant);
     }
   }
@@ -132,12 +132,12 @@ function search(tree: Tree, o: PanelOptions) {
     const people = new Map<string, { name: string; roles: string[] }>();
     for (const r of roles(tree)) {
       if (!norm(r.person).includes(q)) continue;
-      const item = people.get(norm(r.person)) ?? { name: r.person, roles: [] };
+      const item = people.get(r.key) ?? { name: r.person, roles: [] };
       item.roles.push(`${r.role}, ${r.entry.term.years}`);
-      people.set(norm(r.person), item);
+      people.set(r.key, item);
     }
     const found = [
-      ...[...people.values()].map((p) => ({ title: p.name, note: p.roles[0] + (p.roles.length > 1 ? ` и ещё ${p.roles.length - 1}` : ''), run: () => o.openPerson(p.name) })),
+      ...[...people].map(([key, p]) => ({ title: p.name, note: p.roles[0] + (p.roles.length > 1 ? ` и ещё ${p.roles.length - 1}` : ''), run: () => o.openPerson(key) })),
       ...entries(tree).flatMap((e) => e.kind === 'committee' && norm(e.node.name).includes(q)
         ? [{ title: e.node.name, note: `Комитет, ${e.term.years}`, run: () => o.open(e.id) }] : []),
     ].slice(0, 12);

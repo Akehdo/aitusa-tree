@@ -66,6 +66,7 @@ small { font-size: 13px; color: var(--soft); }
 .card.selected { border-color: oklch(0.85 0.11 var(--h)); box-shadow: 0 0 0 2px oklch(0.85 0.11 var(--h)); }
 .card.term.selected { box-shadow: none; }
 .card.term.selected .years { text-decoration: underline 3px; text-underline-offset: 8px; }
+.direction { position: absolute; display: grid; align-items: center; padding: 0 4px; font-weight: 600; color: oklch(0.82 0.08 var(--h)); }
 .ghost { position: absolute; left: -142px; width: 284px; height: 44px; border-radius: 12px; border: 1px dashed #5a6272; background: var(--bg); color: var(--soft); text-align: center; }
 .ghost:hover { color: var(--text); border-color: var(--soft); }
 

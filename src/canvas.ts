@@ -1,4 +1,4 @@
-import { UNKNOWN, headNames, hue, initials, norm, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
+import { UNKNOWN, headNames, hue, initials, keyOf, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
 import { layout, type Box, type Layout } from './layout';
 
@@ -6,8 +6,8 @@ const MIN = 0.12, MAX = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-export function avatar(tree: Tree, person: string, size = '') {
-  const src = portraitOf(tree, person);
+export function avatar(tree: Tree, person: string, entryId: string, size = '') {
+  const src = portraitOf(tree, person, entryId);
   return h('span', { className: `avatar ${size}`, 'aria-hidden': 'true' }, src ? h('img', { src, alt: '', draggable: false }) : initials(person));
 }
 
@@ -23,7 +23,7 @@ export interface CanvasOptions {
 
 export class Canvas {
   private world = h('div', { className: 'world' });
-  private map: Layout = { boxes: [], edges: [], trunks: [], levels: [], left: 0, right: 0, top: 0, bottom: 0 };
+  private map: Layout = { boxes: [], edges: [], labels: [], trunks: [], levels: [], left: 0, right: 0, top: 0, bottom: 0 };
   private tx = 0; private ty = 0; private k = 1;
   private frame = 0;
 
@@ -56,7 +56,9 @@ export class Canvas {
       }
     }
 
-    this.world.replaceChildren(svg, ...m.boxes.map((b) => this.card(tree, b, selected, person)));
+    this.world.replaceChildren(svg,
+      ...m.labels.map((l) => h('p', { className: 'direction', style: `left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;--h:${hue(tree, l.term)}` }, l.text)),
+      ...m.boxes.map((b) => this.card(tree, b, selected, person)));
     if (this.o.addTerm) {
       const add = this.o.addTerm;
       const ghost = (y: number, text: string, where: 'newer' | 'older') =>
@@ -71,7 +73,7 @@ export class Canvas {
 
   private card(tree: Tree, b: Box, selected: string, person: string) {
     const { entry: e } = b;
-    const mine = person !== '' && e.kind !== 'term' && [...peopleIn(e).map((p) => p.person), ...(e.kind === 'committee' ? e.node.members : [])].some((p) => norm(p) === person);
+    const mine = person !== '' && e.kind !== 'term' && [...peopleIn(e).map((p) => p.person), ...(e.kind === 'committee' ? e.node.members : [])].some((p) => keyOf(p, e.id) === person);
     const empty = e.kind !== 'term' && !peopleIn(e).some((p) => p.person.trim());
     const cls = ['card', e.kind, empty && 'empty', e.id === selected && 'selected', mine && 'mine'].filter(Boolean).join(' ');
     return h('button', {
@@ -90,13 +92,13 @@ export class Canvas {
       const n = e.node.members.length, heads = headNames(e.node);
       return [
         h('strong', {}, e.node.name || 'Комитет без названия'),
-        h('span', { className: 'who' }, h('span', { className: 'faces' }, ...(heads.length ? heads : ['']).slice(0, 3).map((p) => avatar(tree, p, 'small'))),
+        h('span', { className: 'who' }, h('span', { className: 'faces' }, ...(heads.length ? heads : ['']).slice(0, 3).map((p) => avatar(tree, p, e.id, 'small'))),
           h('span', { className: 'name' }, heads.join(', ') || UNKNOWN)),
         h('span', { className: 'meta' }, n ? plural(n, 'участник', 'участника', 'участников') : 'Участники не указаны', shots),
       ];
     }
     return [
-      avatar(tree, e.node.person, e.kind === 'president' ? 'large' : ''),
+      avatar(tree, e.node.person, e.id, e.kind === 'president' ? 'large' : ''),
       h('span', { className: 'text' }, h('strong', {}, e.node.person.trim() || UNKNOWN),
         h('span', { className: 'meta' }, e.kind === 'president' ? 'Президент' : 'Вице-президент', shots),
         e.kind === 'vice' && e.node.area.trim() !== '' && h('span', { className: 'meta' }, e.node.area)),
@@ -162,10 +164,12 @@ export class Canvas {
   toTerm(id: string, instant = false) {
     const l = this.map.levels.find((x) => x.term.id === id);
     if (!l) return;
-    const { w, h: hh, cx, cy } = this.free();
+    const { w, h: hh, cx, cy, top } = this.free();
     const half = Math.max(this.map.right, -this.map.left);
-    const k = clamp(Math.min((w - 40) / (half * 2), (hh - 60) / (l.bottom - l.top)), w < 700 ? 0.72 : 0.5, 1);
-    this.glide(cx, cy - ((l.top + l.bottom) / 2) * k, k, instant);
+    const k = clamp(Math.min((w - 40) / (half * 2), (hh - 24) / (l.bottom - l.top)), w < 700 ? 0.72 : 0.5, 1);
+    // не помещается по высоте: показываем верх созыва, а не середину
+    const y = (l.bottom - l.top) * k > hh ? top + 12 - l.top * k : cy - ((l.top + l.bottom) / 2) * k;
+    this.glide(cx, y, k, instant);
   }
 
   fit() {
