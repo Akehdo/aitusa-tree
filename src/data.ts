@@ -26,6 +26,8 @@ export interface Term extends Story {
   id: string;
   years: string;
   president: Seat;
+  /** Помощники президента */
+  secretaries: Seat[];
   vices: Vice[];
   committees: Committee[];
 }
@@ -34,6 +36,7 @@ export interface Tree { title: string; terms: Term[] }
 export type Entry =
   | { kind: 'term'; id: string; term: Term; node: Term }
   | { kind: 'president'; id: string; term: Term; node: Seat }
+  | { kind: 'secretary'; id: string; term: Term; node: Seat }
   | { kind: 'vice'; id: string; term: Term; node: Vice }
   | { kind: 'committee'; id: string; term: Term; node: Committee };
 
@@ -45,6 +48,7 @@ export async function load(): Promise<Tree> {
   const tree: Tree = import.meta.env.DEV
     ? await fetch('/api/tree').then((r) => r.json())
     : ((await import('../content/tree.json')).default as Tree);
+  for (const term of tree.terms) term.secretaries ??= [];
   sortTerms(tree);
   return tree;
 }
@@ -58,6 +62,7 @@ export function entries(tree: Tree): Entry[] {
   return tree.terms.flatMap((term): Entry[] => [
     { kind: 'term', id: term.id, term, node: term },
     { kind: 'president', id: term.president.id, term, node: term.president },
+    ...term.secretaries.map((node): Entry => ({ kind: 'secretary', id: node.id, term, node })),
     ...term.vices.map((node): Entry => ({ kind: 'vice', id: node.id, term, node })),
     ...term.committees.map((node): Entry => ({ kind: 'committee', id: node.id, term, node })),
   ]);
@@ -82,6 +87,7 @@ export function roles(tree: Tree): Role[] {
   return entries(tree).flatMap((entry): Omit<Role, 'key'>[] => {
     if (entry.kind === 'term') return [];
     if (entry.kind === 'president') return [{ entry, person: entry.node.person, role: 'Президент' }];
+    if (entry.kind === 'secretary') return [{ entry, person: entry.node.person, role: 'Секретарь, помощник президента' }];
     if (entry.kind === 'vice') return [{ entry, person: entry.node.person, role: entry.node.area.trim() ? `Вице-президент, ${lower(entry.node.area.trim())}` : 'Вице-президент' }];
     const name = entry.node.name || 'Комитет';
     return [
@@ -93,7 +99,7 @@ export function roles(tree: Tree): Role[] {
 
 const lower = (s: string) => s[0].toLocaleLowerCase('ru') + s.slice(1);
 
-/** Те, у кого в карточке свой портрет: президент, вице-президент или главы комитета. */
+/** Те, у кого в карточке свой портрет: президент, секретарь, вице-президент или главы комитета. */
 export const peopleIn = (e: Entry): Person[] => (e.kind === 'term' ? [] : e.kind === 'committee' ? e.node.heads : [e.node]);
 
 /** То же и участники комитета. */
@@ -136,6 +142,9 @@ export function plural(n: number, one: string, few: string, many: string) {
   return `${n} ${word}`;
 }
 
+/** Должность тех, у кого своя карточка. */
+export const POST = { president: 'Президент', secretary: 'Секретарь', vice: 'Вице-президент' };
+
 const uid = () => Math.random().toString(36).slice(2, 8);
 const story = (): Story => ({ was: '', changed: '', photos: [] });
 export const newPerson = (): Person => ({ person: '', portrait: '', links: {} });
@@ -143,6 +152,6 @@ export const newSeat = (): Seat => ({ id: uid(), ...newPerson(), ...story() });
 export const newVice = (): Vice => ({ ...newSeat(), area: '' });
 export const newCommittee = (): Committee => ({ id: uid(), name: '', heads: [newPerson()], members: [], area: '', ...story() });
 export const newTerm = (start: number): Term => ({
-  id: uid(), years: `${start}–${start + 1}`, ...story(), president: newSeat(), vices: [], committees: [],
+  id: uid(), years: `${start}–${start + 1}`, ...story(), president: newSeat(), secretaries: [], vices: [], committees: [],
 });
 export const startYear = (term?: Term) => Number(term?.years.match(/\d{4}/)?.[0]) || new Date().getFullYear();

@@ -1,5 +1,5 @@
 import { avatar } from './canvas';
-import { UNKNOWN, committeesOf, headNames, hue, keyOf, plural, roles, same, startYear, vicesOf, type Entry, type Person, type Photo, type Role, type Tree } from './data';
+import { POST, UNKNOWN, committeesOf, headNames, hue, keyOf, plural, roles, same, startYear, vicesOf, type Entry, type Person, type Photo, type Role, type Tree } from './data';
 import { h } from './dom';
 import { socials } from './links';
 
@@ -77,7 +77,7 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
     ];
   }
 
-  const role = e.kind === 'president' ? 'Президент' : e.kind === 'vice' ? 'Вице-президент' : 'Комитет';
+  const role = e.kind === 'committee' ? 'Комитет' : POST[e.kind];
   const head = [
     h('header', {},
       h('p', { className: 'kicker' }, `${role}, `, h('button', { type: 'button', className: 'link', onclick: () => o.open(term.id) }, term.years)),
@@ -108,6 +108,7 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
   const mine = e.kind === 'vice' ? committeesOf(term, e.node.area) : [];
   return [...head, h('div', { className: 'body' },
     h('div', { className: 'person' }, avatar(tree, person, e.id, 'huge'), h('div', {}, h('h2', {}, person || UNKNOWN),
+      e.kind === 'secretary' && h('p', { className: 'area' }, 'Помощник президента'),
       e.kind === 'vice' && e.node.area.trim() !== '' && h('p', { className: 'area' }, e.node.area))),
     person !== '' && socials(tree, keyOf(person, e.id), person, false, o.edit && (() => o.edit!(e.id))),
     mine.length > 0 && h('section', {}, h('h3', {}, 'Комитеты'), h('ul', { className: 'people' }, ...mine.map((c) =>

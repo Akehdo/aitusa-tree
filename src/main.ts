@@ -59,7 +59,7 @@ async function start() {
   function redraw() {
     const { id, person } = selection();
     const e = find(id);
-    canvas.render(tree, id, person || (e && (e.kind === 'president' || e.kind === 'vice') ? keyOf(e.node.person, e.id) : ''));
+    canvas.render(tree, id, person || (e && e.kind !== 'term' && e.kind !== 'committee' ? keyOf(e.node.person, e.id) : ''));
   }
 
   const options: PanelOptions = {

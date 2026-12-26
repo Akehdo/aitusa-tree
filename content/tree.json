@@ -18,6 +18,17 @@
         "changed": "",
         "photos": []
       },
+      "secretaries": [
+        {
+          "id": "2026-secretary-1",
+          "person": "Даяна",
+          "portrait": "",
+          "links": {},
+          "was": "",
+          "changed": "",
+          "photos": []
+        }
+      ],
       "vices": [
         {
           "id": "2026-vice-1",
@@ -479,6 +490,7 @@
         "changed": "",
         "photos": []
       },
+      "secretaries": [],
       "vices": [
         {
           "id": "2025-vice-1",
@@ -718,6 +730,7 @@
         "changed": "",
         "photos": []
       },
+      "secretaries": [],
       "vices": [
         {
           "id": "2024-vice-1",

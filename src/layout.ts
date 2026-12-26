@@ -6,6 +6,8 @@ const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64, LABEL_H = 32, HEAD_
 const GAP = 18, COL = 364, LEVEL_GAP = 110, YEARS_GAP = 26, R = 14;
 /** Отступы: от вице-президентов до их комитетов и между направлениями. */
 const UNDER = 30, GROUP = 44;
+/** От президента до секретарей, которые стоят прямо на стволе. */
+const AIDE = 28;
 /** Вынос скобки, которая связывает вице-президентов с их комитетами. */
 const BRACKET = 26;
 
@@ -62,16 +64,22 @@ export function layout(tree: Tree): Layout {
   for (const term of tree.terms) {
     // под именем нужна ещё строка, если у человека есть соцсети
     const extra = (seat: Seat) => (hasLinks(tree, keyOf(seat.person, seat.id)) ? LINKS_ROW : 0);
-    const viceHeight = (v: Vice) => VICE_H + extra(v);
+    const viceHeight = (v: Seat) => VICE_H + extra(v);
     const presH = PRES_H + extra(term.president);
     const presY = y + YEARS_H + YEARS_GAP, cy = presY + presH / 2;
     boxes.push({ entry: { kind: 'term', id: term.id, term, node: term }, x: -CARD_W / 2, y, w: CARD_W, h: YEARS_H });
     boxes.push({ entry: { kind: 'president', id: term.president.id, term, node: term.president }, x: -CARD_W / 2, y: presY, w: CARD_W, h: presH });
     if (trunkFrom) trunks.push({ y0: trunkFrom.y, y1: y, from: trunkFrom.term, to: term });
     trunks.push({ y0: y + YEARS_H, y1: presY, from: term, to: term });
-    trunkFrom = { y: presY + presH, term };
 
     let bottom = presY + presH;
+    trunkFrom = { y: bottom, term };
+    term.secretaries.forEach((node, i) => {
+      const height = viceHeight(node), top = bottom + (i ? GAP : AIDE);
+      boxes.push({ entry: { kind: 'secretary', id: node.id, term, node }, x: -CARD_W / 2, y: top, w: CARD_W, h: height });
+      bottom = top + height;
+    });
+
     split(term).forEach((groups, side) => {
       const dir = side ? 1 : -1;
       const x = dir * COL - CARD_W / 2, inner = dir * (COL - CARD_W / 2), outer = dir * (COL + CARD_W / 2);

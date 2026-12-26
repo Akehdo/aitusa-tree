@@ -1,4 +1,4 @@
-import { UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, newPerson, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
+import { POST, UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, newPerson, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
 import { socials } from './links';
 import { layout, type Box, type Layout } from './layout';
@@ -90,7 +90,7 @@ export class Canvas {
   private label(e: Entry) {
     if (e.kind === 'term') return `Созыв ${e.term.years}`;
     if (e.kind === 'committee') return [e.node.name || 'Комитет без названия', headNames(e.node).join(', ') || UNKNOWN].join(': ');
-    return `${e.kind === 'president' ? 'Президент' : 'Вице-президент'}: ${e.node.person.trim() || UNKNOWN}`;
+    return `${POST[e.kind]}: ${e.node.person.trim() || UNKNOWN}`;
   }
 
   private face(tree: Tree, e: Entry): (Node | string | false)[] {
@@ -112,7 +112,8 @@ export class Canvas {
     return [
       avatar(tree, e.node.person, e.id, e.kind === 'president' ? 'large' : ''),
       h('span', { className: 'text' }, h('strong', {}, e.node.person.trim() || UNKNOWN),
-        h('span', { className: 'meta' }, e.kind === 'president' ? 'Президент' : 'Вице-президент', shots),
+        h('span', { className: 'meta' }, POST[e.kind], shots),
+        e.kind === 'secretary' && h('span', { className: 'meta' }, 'Помощник президента'),
         e.kind === 'vice' && e.node.area.trim() !== '' && h('span', { className: 'meta' }, e.node.area),
         socials(tree, keyOf(e.node.person, e.id), e.node.person, true)),
     ];

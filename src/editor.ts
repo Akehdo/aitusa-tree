@@ -1,4 +1,4 @@
-import { UNKNOWN, entries, everyoneIn, keyOf, linksOf, newCommittee, newPerson, newTerm, newVice, roles, sortTerms, startYear, type Entry, type Person, type Photo, type Term, type Tree } from './data';
+import { POST, UNKNOWN, entries, everyoneIn, keyOf, linksOf, newCommittee, newPerson, newSeat, newTerm, newVice, roles, sortTerms, startYear, type Entry, type Person, type Photo, type Term, type Tree } from './data';
 import { h } from './dom';
 import { LINKS, linkUrl } from './links';
 
@@ -101,6 +101,7 @@ export class Editor {
       this.trash.push(...x.node.photos.map((p) => p.src), ...everyoneIn(x).map((p) => p.portrait).filter(Boolean));
     }
     if (e.kind === 'term') tree.terms = tree.terms.filter((t) => t !== e.term);
+    if (e.kind === 'secretary') e.term.secretaries = e.term.secretaries.filter((x) => x !== e.node);
     if (e.kind === 'vice') {
       e.term.vices = e.term.vices.filter((v) => v !== e.node);
     }
@@ -188,6 +189,7 @@ export class Editor {
           value: term.years, onchange: (ev: Event) => { term.years = (ev.target as HTMLInputElement).value.trim() || term.years; sortTerms(host.tree); this.changed(); },
         }), 'Например, 2024–2025. По годам созывы встают на место.'),
         h('div', { className: 'row' },
+          add('+ Секретарь', () => { const n = newSeat(); term.secretaries.push(n); return n.id; }),
           add('+ Вице-президент', () => { const v = newVice(); term.vices.push(v); return v.id; }),
           add('+ Комитет', () => { const c = newCommittee(); term.committees.push(c); return c.id; })),
         ...story, danger('Удалить созыв', `Удалить созыв ${term.years} со всеми людьми, текстами и фото? Вернуть не получится.`),
@@ -207,10 +209,11 @@ export class Editor {
         input('Имя и фамилия', n.person, (v) => { n.person = v; }, { list: 'names' }),
         e.kind === 'vice' && input('Направление', e.node.area, (v) => { e.node.area = v; }, { list: 'areas', placeholder: 'Например, Социальная деятельность' }),
         portrait(n), h('fieldset', {}, h('legend', {}, 'Соцсети'), ...socials(n)), ...story,
+        e.kind === 'secretary' && danger('Удалить секретаря', `Удалить: ${n.person || UNKNOWN}? Тексты и фото тоже пропадут.`),
         e.kind === 'vice' && danger('Удалить вице-президента', `Удалить: ${n.person || UNKNOWN}? Тексты и фото тоже пропадут.`),
       ];
     }
-    const what = { term: 'Созыв', president: 'Президент', vice: 'Вице-президент', committee: 'Комитет' }[e.kind];
+    const what = { ...POST, term: 'Созыв', committee: 'Комитет' }[e.kind];
     return [
       h('header', {}, h('p', { className: 'kicker' }, `${what}, ${term.years}`),
         h('button', { type: 'button', className: 'btn fill', onclick: () => host.open(e.id, false) }, 'Готово')),
