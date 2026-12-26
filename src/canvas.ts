@@ -1,4 +1,4 @@
-import { UNKNOWN, headNames, hue, initials, keyOf, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
+import { UNKNOWN, headNames, everyoneIn, hue, initials, keyOf, peopleIn, plural, portraitOf, type Entry, type Term, type Tree } from './data';
 import { h, s } from './dom';
 import { layout, type Box, type Layout } from './layout';
 
@@ -73,7 +73,7 @@ export class Canvas {
 
   private card(tree: Tree, b: Box, selected: string, person: string) {
     const { entry: e } = b;
-    const mine = person !== '' && e.kind !== 'term' && [...peopleIn(e).map((p) => p.person), ...(e.kind === 'committee' ? e.node.members : [])].some((p) => keyOf(p, e.id) === person);
+    const mine = person !== '' && e.kind !== 'term' && everyoneIn(e).some((p) => keyOf(p.person, e.id) === person);
     const empty = e.kind !== 'term' && !peopleIn(e).some((p) => p.person.trim());
     const cls = ['card', e.kind, empty && 'empty', e.id === selected && 'selected', mine && 'mine'].filter(Boolean).join(' ');
     return h('button', {
@@ -89,11 +89,11 @@ export class Canvas {
     const shots = photos > 0 && h('span', { className: 'shots' }, plural(photos, 'фото', 'фото', 'фото'));
     if (e.kind === 'term') return [h('span', { className: 'years' }, e.term.years)];
     if (e.kind === 'committee') {
-      const n = e.node.members.length, heads = headNames(e.node);
+      const n = e.node.members.filter((p) => p.person.trim()).length, heads = headNames(e.node);
       return [
         h('strong', {}, e.node.name || 'Комитет без названия'),
-        h('span', { className: 'who' }, h('span', { className: 'faces' }, ...(heads.length ? heads : ['']).slice(0, 3).map((p) => avatar(tree, p, e.id, 'small'))),
-          h('span', { className: 'name' }, heads.join(', ') || UNKNOWN)),
+        h('span', { className: 'heads' }, ...(heads.length ? heads : ['']).map((p) =>
+          h('span', { className: 'who' }, avatar(tree, p, e.id, 'small'), h('span', { className: 'name' }, p || UNKNOWN)))),
         h('span', { className: 'meta' }, n ? plural(n, 'участник', 'участника', 'участников') : 'Участники не указаны', shots),
       ];
     }

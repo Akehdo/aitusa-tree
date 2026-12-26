@@ -1,6 +1,7 @@
 import { avatar } from './canvas';
 import { UNKNOWN, committeesOf, headNames, hue, keyOf, plural, roles, same, startYear, vicesOf, type Entry, type Photo, type Role, type Tree } from './data';
 import { h } from './dom';
+import { socials } from './links';
 
 export interface PanelOptions {
   tree: Tree;
@@ -87,16 +88,19 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
     const heads = headNames(e.node);
     const vices = vicesOf(term, e.node.area).map((v) => v.person.trim()).filter(Boolean);
     const others = tree.terms.flatMap((t) => t.committees.filter((c) => e.node.name.trim() && same(c.name, e.node.name))
-      .map((c): Role => ({ key: '', entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role: headNames(c).join(', ') || UNKNOWN }))).reverse();
-    const personButton = (name: string, note = '') => h('li', {},
-      h('button', { type: 'button', onclick: () => o.openPerson(keyOf(name, e.id)) }, avatar(tree, name, e.id, 'small'), h('span', {}, name), note !== '' && h('small', {}, note)));
+      .map((c) => (headNames(c).length ? headNames(c) : [UNKNOWN])
+        .map((role): Role => ({ key: '', entry: { kind: 'committee', id: c.id, term: t, node: c }, person: '', role })))).reverse().flat();
+    const people = (names: string[], none: string) => names.length
+      ? h('ul', { className: 'people' }, ...names.map((name) => h('li', {},
+        h('button', { type: 'button', onclick: () => o.openPerson(keyOf(name, e.id)) }, avatar(tree, name, e.id, 'small'), h('span', {}, name)),
+        socials(tree, keyOf(name, e.id), name, true))))
+      : h('p', { className: 'hint' }, none);
     return [...head, h('div', { className: 'body' }, h('h2', {}, e.node.name || 'Комитет без названия'),
       e.node.area.trim() !== '' && h('p', { className: 'sub' }, e.node.area + (vices.length ? `. ${vices.length > 1 ? 'Вице-президенты' : 'Вице-президент'}: ${vices.join(', ')}` : '')),
-      h('section', {}, h('h3', {}, 'Состав'),
-        h('ul', { className: 'people' }, ...(heads.length ? heads.map((p) => personButton(p, 'глава')) : [h('li', { className: 'hint' }, 'Глава пока неизвестен')]),
-          ...e.node.members.map((m) => personButton(m)))),
+      h('section', {}, h('h3', {}, heads.length > 1 ? 'Главы комитета' : 'Глава комитета'), people(heads, 'Пока неизвестно, кто руководил.')),
+      h('section', {}, h('h3', {}, 'Активные участники'), people(e.node.members.map((m) => m.person.trim()).filter(Boolean), 'Участники пока не указаны.')),
       ...story,
-      others.length > 1 && h('section', {}, h('h3', {}, 'Кто руководил комитетом'), path(o, others, e.id)))];
+      new Set(others.map((r) => r.entry.id)).size > 1 && h('section', {}, h('h3', {}, 'Кто руководил комитетом'), path(o, others, e.id)))];
   }
 
   const person = e.node.person.trim();
@@ -105,8 +109,9 @@ export function entryPanel(o: PanelOptions, e: Entry): HTMLElement[] {
   return [...head, h('div', { className: 'body' },
     h('div', { className: 'person' }, avatar(tree, person, e.id, 'huge'), h('div', {}, h('h2', {}, person || UNKNOWN),
       e.kind === 'vice' && e.node.area.trim() !== '' && h('p', { className: 'area' }, e.node.area))),
+    person !== '' && socials(tree, keyOf(person, e.id), person, false, o.edit && (() => o.edit!(e.id))),
     mine.length > 0 && h('section', {}, h('h3', {}, 'Комитеты'), h('ul', { className: 'people' }, ...mine.map((c) =>
-      h('li', {}, h('button', { type: 'button', onclick: () => o.open(c.id) }, h('span', {}, c.name || 'Комитет без названия'), h('small', {}, headNames(c).join(', '))))))),
+      h('li', {}, h('button', { type: 'button', onclick: () => o.open(c.id) }, h('span', {}, c.name || 'Комитет без названия'), h('small', { className: 'lines' }, ...headNames(c).map((n) => h('span', {}, n)))))))),
     ...story,
     list.length > 1 && h('section', {}, h('h3', {}, 'Путь в правительстве'), path(o, list, e.id)))];
 }
@@ -118,6 +123,7 @@ export function personPanel(o: PanelOptions, key: string): HTMLElement[] {
     h('header', {}, h('p', { className: 'kicker' }, 'Человек'), closeButton(o)),
     h('div', { className: 'body' },
       h('div', { className: 'person' }, avatar(o.tree, person, list[0]?.entry.id ?? '', 'huge'), h('h2', {}, person)),
+      list.length > 0 && socials(o.tree, key, person, false, o.edit && (() => o.edit!(list.at(-1)!.entry.id))),
       list.length ? h('section', {}, h('h3', {}, 'Путь в правительстве'), path(o, list)) : h('p', { className: 'hint' }, 'Этого человека пока нет в древе.')),
   ];
 }

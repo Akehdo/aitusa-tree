@@ -54,8 +54,8 @@ small { font-size: 13px; color: var(--soft); }
 
 .who { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .who .name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.faces { display: flex; flex: none; }
-.faces .avatar + .avatar { margin-left: -5px; box-shadow: 0 0 0 2px var(--card); }
+.heads { display: grid; gap: 5px; max-width: 100%; }
+.lines { display: grid; text-align: right; }
 .card.empty { border-style: dashed; }
 .card.empty.president { background: oklch(0.26 0.025 var(--h)); }
 .card.empty:not(.committee) strong, .card.empty .name { color: var(--soft); font-weight: 450; }
@@ -115,7 +115,7 @@ small { font-size: 13px; color: var(--soft); }
 .gallery button:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16/10; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .people { list-style: none; padding: 0; margin: 0 -10px; }
-.people .hint { padding: 6px 10px; }
+.people li { display: flex; align-items: center; }
 .people button { width: 100%; padding: 7px 10px; border-radius: 8px; display: flex; align-items: center; gap: 10px; }
 .people small { margin-left: auto; }
 .people button:hover, .path button:hover { background: var(--card-hi); }
@@ -127,7 +127,22 @@ small { font-size: 13px; color: var(--soft); }
 .path small { white-space: nowrap; }
 .path button[aria-current=true] { font-weight: 600; }
 
+/* соцсети */
+.socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.social { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border-radius: 10px; border: 1px solid #505867; color: var(--text); text-decoration: none; }
+.social:hover { background: var(--card-hi); border-color: var(--accent); }
+.social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.social.none { border-style: dashed; color: var(--soft); }
+.socials.compact { flex: none; flex-wrap: nowrap; gap: 0; }
+.compact .social { width: 40px; padding: 0; justify-content: center; border: 0; color: var(--soft); }
+.compact .social:hover { color: var(--text); }
+
 /* форма */
+.form details { width: 100%; }
+.form summary { cursor: pointer; padding: 6px 0; color: var(--soft); }
+.form details .field, fieldset > .field { width: 100%; margin-bottom: 10px; }
+.bad { color: #ffb4a6; }
+.bad:empty { display: none; }
 .head { display: grid; gap: 8px; width: 100%; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .form { gap: 20px; }
 .field { display: grid; gap: 6px; }

@@ -11,6 +11,7 @@
         "id": "d26p",
         "person": "Айгерім Примерова",
         "portrait": "",
+        "links": {},
         "was": "Демо-текст: с чего начался этот год.\n\nВторой абзац, чтобы проверить переносы.",
         "changed": "Демо-текст: что удалось поменять.",
         "photos": []
@@ -21,6 +22,7 @@
           "person": "Данияр Образцов",
           "area": "Культура и спорт",
           "portrait": "",
+          "links": {},
           "was": "",
           "changed": "",
           "photos": []
@@ -30,6 +32,7 @@
           "person": "Әсел Үлгіқызы",
           "area": "Развитие",
           "portrait": "",
+          "links": {},
           "was": "",
           "changed": "",
           "photos": []
@@ -43,13 +46,26 @@
           "heads": [
             {
               "person": "Тимур Тестов",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [
-            "Мадина Пробная",
-            "Алишер Шаблонов",
-            "Камила Демо"
+            {
+              "person": "Мадина Пробная",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Алишер Шаблонов",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Камила Демо",
+              "portrait": "",
+              "links": {}
+            }
           ],
           "was": "",
           "changed": "",
@@ -62,11 +78,16 @@
           "heads": [
             {
               "person": "Ержан Макетов",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [
-            "Олжас Черновик"
+            {
+              "person": "Олжас Черновик",
+              "portrait": "",
+              "links": {}
+            }
           ],
           "was": "",
           "changed": "",
@@ -79,7 +100,8 @@
           "heads": [
             {
               "person": "Мадина Пробная",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [],
@@ -94,12 +116,21 @@
           "heads": [
             {
               "person": "Константин Длинно-Фамильный-Примеров",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [
-            "Камила Демо",
-            "Сергей Заглушкин"
+            {
+              "person": "Камила Демо",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Сергей Заглушкин",
+              "portrait": "",
+              "links": {}
+            }
           ],
           "was": "",
           "changed": "",
@@ -127,6 +158,7 @@
         "id": "d25p",
         "person": "Нұрлан Эталонов",
         "portrait": "",
+        "links": {},
         "was": "",
         "changed": "",
         "photos": []
@@ -137,6 +169,7 @@
           "person": "Айгерім Примерова",
           "area": "",
           "portrait": "",
+          "links": {},
           "was": "",
           "changed": "",
           "photos": []
@@ -150,12 +183,21 @@
           "heads": [
             {
               "person": "Данияр Образцов",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [
-            "Тимур Тестов",
-            "Әсел Үлгіқызы"
+            {
+              "person": "Тимур Тестов",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Әсел Үлгіқызы",
+              "portrait": "",
+              "links": {}
+            }
           ],
           "was": "",
           "changed": "",
@@ -168,7 +210,8 @@
           "heads": [
             {
               "person": "Ержан Макетов",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [],
@@ -198,6 +241,7 @@
         "id": "d24p",
         "person": "",
         "portrait": "",
+        "links": {},
         "was": "",
         "changed": "",
         "photos": []
@@ -211,12 +255,21 @@
           "heads": [
             {
               "person": "Нұрлан Эталонов",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [
-            "Айгерім Примерова",
-            "Данияр Образцов"
+            {
+              "person": "Айгерім Примерова",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Данияр Образцов",
+              "portrait": "",
+              "links": {}
+            }
           ],
           "was": "",
           "changed": "",
@@ -229,7 +282,8 @@
           "heads": [
             {
               "person": "Сергей Заглушкин",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
           "members": [],

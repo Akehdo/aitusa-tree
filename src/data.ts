@@ -1,6 +1,8 @@
 export interface Photo { src: string; caption: string }
 export interface Story { was: string; changed: string; photos: Photo[] }
-export interface Person { person: string; portrait: string }
+export type LinkKind = 'telegram' | 'instagram' | 'linkedin';
+export type Links = Partial<Record<LinkKind, string>>;
+export interface Person { person: string; portrait: string; links: Links }
 export interface Seat extends Story, Person { id: string }
 export interface Vice extends Seat {
   /** Направление, например «Социальная деятельность»; пусто, если неизвестно */
@@ -10,7 +12,7 @@ export interface Committee extends Story {
   id: string;
   name: string;
   heads: Person[];
-  members: string[];
+  members: Person[];
   /** Направление: по нему комитет встаёт под своих вице-президентов; пусто, если неизвестно */
   area: string;
 }
@@ -78,7 +80,7 @@ export function roles(tree: Tree): Role[] {
     const name = entry.node.name || 'Комитет';
     return [
       ...entry.node.heads.map(({ person }) => ({ entry, person, role: `${name}, глава` })),
-      ...entry.node.members.map((person) => ({ entry, person, role: `${name}, участник` })),
+      ...entry.node.members.map(({ person }) => ({ entry, person, role: `${name}, участник` })),
     ];
   }).filter((r) => r.person.trim()).map((r) => ({ ...r, key: keyOf(r.person, r.entry.id) }));
 }
@@ -88,13 +90,23 @@ const lower = (s: string) => s[0].toLocaleLowerCase('ru') + s.slice(1);
 /** Те, у кого в карточке свой портрет: президент, вице-президент или главы комитета. */
 export const peopleIn = (e: Entry): Person[] => (e.kind === 'term' ? [] : e.kind === 'committee' ? e.node.heads : [e.node]);
 
+/** То же и участники комитета. */
+export const everyoneIn = (e: Entry): Person[] => (e.kind === 'committee' ? [...e.node.heads, ...e.node.members] : peopleIn(e));
+
+/** Соцсети достаточно указать один раз: они видны во всех созывах человека. */
+export function linksOf(tree: Tree, key: string): Links {
+  const own = entries(tree).flatMap((e) => everyoneIn(e).filter((p) => key && keyOf(p.person, e.id) === key));
+  const pick = (kind: LinkKind) => own.map((p) => p.links[kind]?.trim()).find(Boolean);
+  return { telegram: pick('telegram'), instagram: pick('instagram'), linkedin: pick('linkedin') };
+}
+
 export const headNames = (c: Committee) => c.heads.map((p) => p.person.trim()).filter(Boolean);
 
 export function portraitOf(tree: Tree, person: string, entryId: string): string {
   const key = keyOf(person, entryId);
   if (!key) return '';
   for (const e of entries(tree)) {
-    const found = peopleIn(e).find((p) => p.portrait && keyOf(p.person, e.id) === key);
+    const found = everyoneIn(e).find((p) => p.portrait && keyOf(p.person, e.id) === key);
     if (found) return found.portrait;
   }
   return '';
@@ -120,9 +132,10 @@ export function plural(n: number, one: string, few: string, many: string) {
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 const story = (): Story => ({ was: '', changed: '', photos: [] });
-export const newSeat = (): Seat => ({ id: uid(), person: '', portrait: '', ...story() });
+export const newPerson = (): Person => ({ person: '', portrait: '', links: {} });
+export const newSeat = (): Seat => ({ id: uid(), ...newPerson(), ...story() });
 export const newVice = (): Vice => ({ ...newSeat(), area: '' });
-export const newCommittee = (): Committee => ({ id: uid(), name: '', heads: [{ person: '', portrait: '' }], members: [], area: '', ...story() });
+export const newCommittee = (): Committee => ({ id: uid(), name: '', heads: [newPerson()], members: [], area: '', ...story() });
 export const newTerm = (start: number): Term => ({
   id: uid(), years: `${start}–${start + 1}`, ...story(), president: newSeat(), vices: [], committees: [],
 });

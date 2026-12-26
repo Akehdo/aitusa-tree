@@ -1,7 +1,7 @@
-import { committeesOf, norm, vicesOf, type Committee, type Entry, type Term, type Tree, type Vice } from './data';
+import { committeesOf, headNames, norm, vicesOf, type Committee, type Entry, type Term, type Tree, type Vice } from './data';
 
 export const CARD_W = 284;
-const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64, LABEL_H = 32;
+const PRES_H = 116, VICE_H = 100, COM_H = 128, YEARS_H = 64, LABEL_H = 32, HEAD_ROW = 31;
 const GAP = 18, COL = 364, LEVEL_GAP = 110, YEARS_GAP = 26, R = 14;
 /** Отступы: от вице-президентов до их комитетов и между направлениями. */
 const UNDER = 30, GROUP = 44;
@@ -18,6 +18,9 @@ export interface Layout {
   left: number; right: number; top: number; bottom: number;
 }
 
+/** Карточка растёт вместе с числом глав: каждому своя строка. */
+const comHeight = (c: Committee) => COM_H + Math.max(0, headNames(c).length - 1) * HEAD_ROW;
+
 interface Group { area: string; vices: Vice[]; committees: Committee[] }
 
 /** Отрезок «вбок, вдоль ствола, вбок» со скруглёнными углами. */
@@ -28,7 +31,7 @@ function branch(x0: number, y0: number, bus: number, x1: number, y1: number) {
   return `M${x0} ${y0}H${bus - out * r}Q${bus} ${y0} ${bus} ${y0 + dy * r}V${y1 - dy * r}Q${bus} ${y1} ${bus + back * r} ${y1}H${x1}`;
 }
 
-const heightOf = (g: Group) => g.vices.length * (VICE_H + GAP) + g.committees.length * (COM_H + GAP);
+const heightOf = (g: Group) => g.vices.length * (VICE_H + GAP) + g.committees.reduce((sum, c) => sum + comHeight(c) + GAP, 0);
 
 /** Направления делятся на две стороны ствола; вице-президенты и комитеты без направления заполняют, где свободнее. */
 function split(term: Term): [Group[], Group[]] {
@@ -84,9 +87,9 @@ export function layout(tree: Tree): Layout {
           top += LABEL_H + 6;
         }
         const comMids = g.committees.map((node) => {
-          const mid = top + COM_H / 2;
-          boxes.push({ entry: { kind: 'committee', id: node.id, term, node }, x, y: top, w: CARD_W, h: COM_H });
-          top += COM_H + GAP;
+          const height = comHeight(node), mid = top + height / 2;
+          boxes.push({ entry: { kind: 'committee', id: node.id, term, node }, x, y: top, w: CARD_W, h: height });
+          top += height + GAP;
           return mid;
         });
         const last = comMids.at(-1);

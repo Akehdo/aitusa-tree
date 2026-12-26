@@ -11,6 +11,7 @@
         "id": "2026-president",
         "person": "Айназ Жубаназарова",
         "portrait": "",
+        "links": {},
         "was": "",
         "changed": "",
         "photos": []
@@ -20,6 +21,7 @@
           "id": "2026-vice-1",
           "person": "Алишер",
           "portrait": "",
+          "links": {},
           "area": "Академическая деятельность",
           "was": "",
           "changed": "",
@@ -29,6 +31,7 @@
           "id": "2026-vice-2",
           "person": "Линара Ермакова",
           "portrait": "",
+          "links": {},
           "area": "Социальная деятельность",
           "was": "",
           "changed": "",
@@ -38,6 +41,7 @@
           "id": "2026-vice-3",
           "person": "Асылхан Тойлыбеков",
           "portrait": "",
+          "links": {},
           "area": "Академическая деятельность",
           "was": "",
           "changed": "",
@@ -52,18 +56,37 @@
           "heads": [
             {
               "person": "Данияр",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Алиби",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Айдана",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -75,10 +98,27 @@
           "heads": [
             {
               "person": "Руслан",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -90,10 +130,27 @@
           "heads": [
             {
               "person": "Айганым",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -105,18 +162,37 @@
           "heads": [
             {
               "person": "Дания",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Алимжан",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Тамила",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -128,10 +204,27 @@
           "heads": [
             {
               "person": "Томирис Сартбаева",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -143,14 +236,32 @@
           "heads": [
             {
               "person": "Салтанат",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Ерназар",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -162,14 +273,32 @@
           "heads": [
             {
               "person": "Айдана",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Муслим",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -186,6 +315,7 @@
         "id": "2025-president",
         "person": "Айша Жолдасбекова",
         "portrait": "",
+        "links": {},
         "was": "",
         "changed": "",
         "photos": []
@@ -195,6 +325,7 @@
           "id": "2025-vice-1",
           "person": "Томирис Сапуанова",
           "portrait": "",
+          "links": {},
           "area": "",
           "was": "",
           "changed": "",
@@ -204,6 +335,7 @@
           "id": "2025-vice-2",
           "person": "Расул Абилина",
           "portrait": "",
+          "links": {},
           "area": "",
           "was": "",
           "changed": "",
@@ -218,14 +350,32 @@
           "heads": [
             {
               "person": "Юникей",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             },
             {
               "person": "Дима",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -237,10 +387,27 @@
           "heads": [
             {
               "person": "Темирлан",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -252,10 +419,27 @@
           "heads": [
             {
               "person": "Акылжан",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -267,10 +451,27 @@
           "heads": [
             {
               "person": "Ильяс",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -282,10 +483,27 @@
           "heads": [
             {
               "person": "Салтанат Сергеева",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -297,10 +515,27 @@
           "heads": [
             {
               "person": "Айжан Альбек",
-              "portrait": ""
+              "portrait": "",
+              "links": {}
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -317,6 +552,7 @@
         "id": "2024-president",
         "person": "",
         "portrait": "",
+        "links": {},
         "was": "",
         "changed": "",
         "photos": []
@@ -327,6 +563,7 @@
           "person": "",
           "area": "",
           "portrait": "",
+          "links": {},
           "was": "",
           "changed": "",
           "photos": []
@@ -336,6 +573,7 @@
           "person": "",
           "area": "",
           "portrait": "",
+          "links": {},
           "was": "",
           "changed": "",
           "photos": []
@@ -347,7 +585,23 @@
           "name": "Комитет 1",
           "area": "",
           "heads": [],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -357,7 +611,23 @@
           "name": "Комитет 2",
           "area": "",
           "heads": [],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -367,7 +637,23 @@
           "name": "Комитет 3",
           "area": "",
           "heads": [],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []
@@ -377,7 +663,23 @@
           "name": "Комитет 4",
           "area": "",
           "heads": [],
-          "members": [],
+          "members": [
+            {
+              "person": "Тест1",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест2",
+              "portrait": "",
+              "links": {}
+            },
+            {
+              "person": "Тест3",
+              "portrait": "",
+              "links": {}
+            }
+          ],
           "was": "",
           "changed": "",
           "photos": []

@@ -1,5 +1,6 @@
-import { UNKNOWN, entries, newCommittee, newTerm, newVice, peopleIn, roles, sortTerms, startYear, type Entry, type Person, type Photo, type Term, type Tree } from './data';
+import { UNKNOWN, entries, everyoneIn, keyOf, linksOf, newCommittee, newPerson, newTerm, newVice, roles, sortTerms, startYear, type Entry, type Person, type Photo, type Term, type Tree } from './data';
 import { h } from './dom';
+import { LINKS, linkUrl } from './links';
 
 /** Подключается только в dev-режиме, в собранный сайт не попадает. */
 const HEAD = { 'x-tree-editor': '1' };
@@ -97,7 +98,7 @@ export class Editor {
     if (!confirm(question)) return;
     const { tree } = this.host;
     for (const x of e.kind === 'term' ? entries(tree).filter((y) => y.term === e.term) : [e]) {
-      this.trash.push(...x.node.photos.map((p) => p.src), ...peopleIn(x).map((p) => p.portrait).filter(Boolean));
+      this.trash.push(...x.node.photos.map((p) => p.src), ...everyoneIn(x).map((p) => p.portrait).filter(Boolean));
     }
     if (e.kind === 'term') tree.terms = tree.terms.filter((t) => t !== e.term);
     if (e.kind === 'vice') {
@@ -139,6 +140,38 @@ export class Editor {
       h('div', { className: 'photo-row' }, n.portrait !== '' && h('img', { src: n.portrait, alt: '' }),
         picker(n.portrait ? 'Заменить' : choose, false, (src) => { if (n.portrait) this.trash.push(n.portrait); n.portrait = src; }),
         n.portrait !== '' && h('button', { type: 'button', className: 'btn', onclick: () => { this.trash.push(n.portrait); n.portrait = ''; this.changed(); reopen(); } }, 'Убрать'), ...more);
+    const socials = (n: Person) => LINKS.map((l) => {
+      const hint = h('small', { className: 'bad' });
+      const check = () => { hint.textContent = n.links[l.kind]?.trim() && !linkUrl(l, n.links[l.kind]!) ? `Не похоже на ${l.title}. Пример: ${l.example}` : ''; };
+      check();
+      const known = linksOf(host.tree, keyOf(n.person, e.id))[l.kind];
+      return h('label', { className: 'field' }, h('span', {}, l.title), h('input', {
+        value: n.links[l.kind] ?? '', placeholder: known || l.example, autocapitalize: 'none', spellcheck: false,
+        oninput: (ev: Event) => { n.links[l.kind] = (ev.target as HTMLInputElement).value.trim(); check(); this.changed(); },
+      }), hint);
+    });
+    /** Список людей комитета: имя, портрет, соцсети. Enter в имени добавляет следующего. */
+    const people = (title: string, list: Person[], one: string) => {
+      const push = () => {
+        list.push(newPerson());
+        this.changed();
+        reopen();
+        [...document.querySelectorAll<HTMLInputElement>(`[data-people="${title}"] .name-input`)].at(-1)?.focus();
+      };
+      return h('fieldset', { 'data-people': title }, h('legend', {}, title),
+        ...list.map((p, i) => h('div', { className: 'head' },
+          h('input', {
+            className: 'name-input', value: p.person, list: 'names', placeholder: 'Имя и фамилия', 'aria-label': `${one} ${i + 1}, имя и фамилия`,
+            oninput: (ev: Event) => { p.person = (ev.target as HTMLInputElement).value; this.changed(); },
+            onkeydown: (ev: Event) => { if ((ev as KeyboardEvent).key === 'Enter') { ev.preventDefault(); push(); } },
+          }),
+          portraitRow(p, 'Портрет', h('button', {
+            type: 'button', className: 'btn', 'aria-label': `Удалить из списка: ${p.person || one}`,
+            onclick: () => { if (p.portrait) this.trash.push(p.portrait); list.splice(i, 1); this.changed(); reopen(); },
+          }, 'Удалить')),
+          h('details', {}, h('summary', {}, 'Соцсети'), ...socials(p)))),
+        h('button', { type: 'button', className: 'btn', onclick: push }, `+ ${one}`));
+    };
     const danger = (label: string, question: string) =>
       h('button', { type: 'button', className: 'btn danger', onclick: () => this.remove(e, question) }, label);
     const add = (label: string, make: () => string) =>
@@ -160,15 +193,8 @@ export class Editor {
       fields = [
         input('Название комитета', c.name, (v) => { c.name = v; }),
         input('Направление', c.area, (v) => { c.area = v; }, { list: 'areas' }, 'Комитет встанет под вице-президентов с таким же направлением.'),
-        h('fieldset', {}, h('legend', {}, 'Главы комитета'),
-          ...c.heads.map((p, i) => h('div', { className: 'head' },
-            h('input', { value: p.person, list: 'names', placeholder: 'Имя и фамилия', 'aria-label': `Глава ${i + 1}, имя и фамилия`, oninput: (ev: Event) => { p.person = (ev.target as HTMLInputElement).value; this.changed(); } }),
-            portraitRow(p, 'Портрет', h('button', {
-              type: 'button', className: 'btn',
-              onclick: () => { if (p.portrait) this.trash.push(p.portrait); c.heads.splice(i, 1); this.changed(); reopen(); },
-            }, 'Удалить главу')))),
-          h('button', { type: 'button', className: 'btn', onclick: () => { c.heads.push({ person: '', portrait: '' }); this.changed(); reopen(); } }, '+ Глава')),
-        area('Участники', c.members.join('\n'), 5, (v) => { c.members = v.split('\n').map((x) => x.trim()).filter(Boolean); }, 'По одному человеку на строку.'),
+        people('Главы комитета', c.heads, 'Глава'),
+        people('Активные участники', c.members, 'Участник'),
         ...story, danger('Удалить комитет', `Удалить «${c.name || 'Комитет без названия'}» вместе с текстами и фото? Вернуть не получится.`),
       ];
     } else {
@@ -176,7 +202,7 @@ export class Editor {
       fields = [
         input('Имя и фамилия', n.person, (v) => { n.person = v; }, { list: 'names' }),
         e.kind === 'vice' && input('Направление', e.node.area, (v) => { e.node.area = v; }, { list: 'areas', placeholder: 'Например, Социальная деятельность' }),
-        portrait(n), ...story,
+        portrait(n), h('fieldset', {}, h('legend', {}, 'Соцсети'), ...socials(n)), ...story,
         e.kind === 'vice' && danger('Удалить вице-президента', `Удалить: ${n.person || UNKNOWN}? Тексты и фото тоже пропадут.`),
       ];
     }
