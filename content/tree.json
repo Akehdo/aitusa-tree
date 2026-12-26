@@ -11,7 +11,9 @@
         "id": "2026-president",
         "person": "Айназ Жубаназарова",
         "portrait": "",
-        "links": {},
+        "links": {
+          "instagram": "@_zhubanazaro5a"
+        },
         "was": "",
         "changed": "",
         "photos": []
@@ -31,7 +33,9 @@
           "id": "2026-vice-2",
           "person": "Линара Ермакова",
           "portrait": "",
-          "links": {},
+          "links": {
+            "instagram": "@linrmkv"
+          },
           "area": "Социальная деятельность",
           "was": "",
           "changed": "",
@@ -41,7 +45,9 @@
           "id": "2026-vice-3",
           "person": "Асылхан Тойлыбеков",
           "portrait": "",
-          "links": {},
+          "links": {
+            "instagram": "@notignis"
+          },
           "area": "Академическая деятельность",
           "was": "",
           "changed": "",
@@ -172,7 +178,9 @@
             {
               "person": "Алимжан",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@allimmzhhann"
+              }
             },
             {
               "person": "Тамила",
@@ -209,7 +217,9 @@
             {
               "person": "Томирис Сартбаева",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@tsartbayeva"
+              }
             }
           ],
           "members": [
@@ -283,7 +293,9 @@
             {
               "person": "Муслим",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@mussssslime"
+              }
             }
           ],
           "members": [
@@ -488,7 +500,9 @@
             {
               "person": "Салтанат Сергеева",
               "portrait": "",
-              "links": {}
+              "links": {
+                "instagram": "@sergeyevass"
+              }
             }
           ],
           "members": [
